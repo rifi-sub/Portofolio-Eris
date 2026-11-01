@@ -45,6 +45,28 @@ export function getMediaUrl(url?: string): string {
   return `${base}/api/portfolio/media/file/${url}`;
 }
 
+const handleAuthFailure = () => {
+  localStorage.removeItem('admin_token');
+  localStorage.removeItem('admin_user');
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('admin:session-expired'));
+    if (!window.location.pathname.includes('/admin/login')) {
+      window.location.href = '/admin/login?expired=1';
+    }
+  }
+};
+
+const authFetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+  const res = await fetch(input, init);
+  if (res.status === 401 || res.status === 403) {
+    const urlStr = typeof input === 'string' ? input : (input instanceof Request ? input.url : input.toString());
+    if (urlStr.includes('/admin/')) {
+      handleAuthFailure();
+    }
+  }
+  return res;
+};
+
 function getAuthHeaders() {
   const token = localStorage.getItem('admin_token');
   return {
@@ -69,7 +91,7 @@ export const adminApi = {
 
   // Content Sections
   saveContentSection: async (sectionKey: string, payload: any) => {
-    const res = await fetch(`${API_BASE}/admin/content/${sectionKey}`, {
+    const res = await authFetch(`${API_BASE}/admin/content/${sectionKey}`, {
       method: 'PUT',
       headers: getAuthHeaders(),
       body: JSON.stringify(payload)
@@ -86,7 +108,7 @@ export const adminApi = {
 
   // Projects CRUD
   createProject: async (data: any) => {
-    const res = await fetch(`${API_BASE}/admin/projects`, {
+    const res = await authFetch(`${API_BASE}/admin/projects`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -99,7 +121,7 @@ export const adminApi = {
   },
 
   updateProject: async (id: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/projects/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/projects/${id}`, {
       method: 'PUT',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -112,7 +134,7 @@ export const adminApi = {
   },
 
   deleteProject: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/projects/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/projects/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders()
     });
@@ -122,7 +144,7 @@ export const adminApi = {
 
   // Services CRUD
   createService: async (data: any) => {
-    const res = await fetch(`${API_BASE}/admin/services`, {
+    const res = await authFetch(`${API_BASE}/admin/services`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -132,7 +154,7 @@ export const adminApi = {
   },
 
   updateService: async (id: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/services/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/services/${id}`, {
       method: 'PUT',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -142,7 +164,7 @@ export const adminApi = {
   },
 
   deleteService: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/services/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/services/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders()
     });
@@ -152,13 +174,13 @@ export const adminApi = {
 
   // Products CRUD
   getProducts: async () => {
-    const res = await fetch(`${API_BASE}/admin/products`, { headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/products`, { headers: getAuthHeaders() });
     if (!res.ok) throw new Error('Error al obtener productos');
     return res.json();
   },
 
   createProduct: async (data: any) => {
-    const res = await fetch(`${API_BASE}/admin/products`, {
+    const res = await authFetch(`${API_BASE}/admin/products`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -171,7 +193,7 @@ export const adminApi = {
   },
 
   updateProduct: async (id: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/products/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/products/${id}`, {
       method: 'PUT',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -184,7 +206,7 @@ export const adminApi = {
   },
 
   deleteProduct: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/products/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/products/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders()
     });
@@ -201,7 +223,7 @@ export const adminApi = {
     }
     formData.append('altText', altText);
 
-    const res = await fetch(`${API_BASE}/admin/media/upload`, {
+    const res = await authFetch(`${API_BASE}/admin/media/upload`, {
       method: 'POST',
       headers: {
         ...(token ? { 'Authorization': `Bearer ${token}` } : {})
@@ -213,7 +235,7 @@ export const adminApi = {
   },
 
   getMediaItems: async () => {
-    const res = await fetch(`${API_BASE}/admin/media`, {
+    const res = await authFetch(`${API_BASE}/admin/media`, {
       headers: getAuthHeaders()
     });
     if (!res.ok) return [];
@@ -221,7 +243,7 @@ export const adminApi = {
   },
 
   deleteMediaItem: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/media/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/media/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders()
     });
@@ -231,13 +253,13 @@ export const adminApi = {
 
   // Reviews CRUD
   getReviews: async () => {
-    const res = await fetch(`${API_BASE}/admin/reviews`, { headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/reviews`, { headers: getAuthHeaders() });
     if (!res.ok) return [];
     return res.json();
   },
 
   createReview: async (data: any) => {
-    const res = await fetch(`${API_BASE}/admin/reviews`, {
+    const res = await authFetch(`${API_BASE}/admin/reviews`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -247,7 +269,7 @@ export const adminApi = {
   },
 
   updateReview: async (id: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/reviews/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/reviews/${id}`, {
       method: 'PUT',
       headers: getAuthHeaders(),
       body: JSON.stringify(data)
@@ -257,7 +279,7 @@ export const adminApi = {
   },
 
   deleteReview: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/reviews/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/reviews/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders()
     });
@@ -267,13 +289,13 @@ export const adminApi = {
 
   // Commissions Management
   getCommissions: async () => {
-    const res = await fetch(`${API_BASE}/admin/commissions`, { headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/commissions`, { headers: getAuthHeaders() });
     if (!res.ok) return [];
     return res.json();
   },
 
   updateCommissionStatus: async (id: string, status: string, notes?: string) => {
-    const res = await fetch(`${API_BASE}/admin/commissions/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/commissions/${id}`, {
       method: 'PUT',
       headers: getAuthHeaders(),
       body: JSON.stringify({ status, notes })
@@ -283,7 +305,7 @@ export const adminApi = {
   },
 
   deleteCommission: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/commissions/${id}`, {
+    const res = await authFetch(`${API_BASE}/admin/commissions/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders()
     });
@@ -293,7 +315,7 @@ export const adminApi = {
 
   // Duplication & Visibility Helpers
   duplicateProject: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/projects/${id}/duplicate`, {
+    const res = await authFetch(`${API_BASE}/admin/projects/${id}/duplicate`, {
       method: 'POST',
       headers: getAuthHeaders()
     });
@@ -302,7 +324,7 @@ export const adminApi = {
   },
 
   toggleProjectVisibility: async (id: string, active: boolean) => {
-    const res = await fetch(`${API_BASE}/admin/projects/${id}/visibility`, {
+    const res = await authFetch(`${API_BASE}/admin/projects/${id}/visibility`, {
       method: 'PATCH',
       headers: getAuthHeaders(),
       body: JSON.stringify({ active })
@@ -312,7 +334,7 @@ export const adminApi = {
   },
 
   duplicateService: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/services/${id}/duplicate`, {
+    const res = await authFetch(`${API_BASE}/admin/services/${id}/duplicate`, {
       method: 'POST',
       headers: getAuthHeaders()
     });
@@ -321,7 +343,7 @@ export const adminApi = {
   },
 
   toggleServiceVisibility: async (id: string, active: boolean) => {
-    const res = await fetch(`${API_BASE}/admin/services/${id}/visibility`, {
+    const res = await authFetch(`${API_BASE}/admin/services/${id}/visibility`, {
       method: 'PATCH',
       headers: getAuthHeaders(),
       body: JSON.stringify({ active })
@@ -331,7 +353,7 @@ export const adminApi = {
   },
 
   duplicateProduct: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/products/${id}/duplicate`, {
+    const res = await authFetch(`${API_BASE}/admin/products/${id}/duplicate`, {
       method: 'POST',
       headers: getAuthHeaders()
     });
@@ -340,7 +362,7 @@ export const adminApi = {
   },
 
   toggleProductVisibility: async (id: string, active: boolean) => {
-    const res = await fetch(`${API_BASE}/admin/products/${id}/visibility`, {
+    const res = await authFetch(`${API_BASE}/admin/products/${id}/visibility`, {
       method: 'PATCH',
       headers: getAuthHeaders(),
       body: JSON.stringify({ active })
@@ -350,25 +372,25 @@ export const adminApi = {
   },
 
   getCategories: async () => {
-    const res = await fetch(`${API_BASE}/admin/categories`, { headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/categories`, { headers: getAuthHeaders() });
     if (!res.ok) throw new Error('Error al obtener categorías');
     return res.json();
   },
 
   createCategory: async (data: any) => {
-    const res = await fetch(`${API_BASE}/admin/categories`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    const res = await authFetch(`${API_BASE}/admin/categories`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
     if (!res.ok) throw new Error('Error al crear categoría');
     return res.json();
   },
 
   updateCategory: async (id: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/categories/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    const res = await authFetch(`${API_BASE}/admin/categories/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
     if (!res.ok) throw new Error('Error al actualizar categoría');
     return res.json();
   },
 
   deleteCategory: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/categories/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/categories/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
     if (!res.ok) {
       const error = await res.json().catch(() => ({}));
       throw new Error(error.error || 'Error al eliminar categoría');
@@ -377,19 +399,19 @@ export const adminApi = {
   },
 
   reorderCategories: async (items: any[]) => {
-    const res = await fetch(`${API_BASE}/admin/categories/reorder`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ items }) });
+    const res = await authFetch(`${API_BASE}/admin/categories/reorder`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ items }) });
     if (!res.ok) throw new Error('Error al reordenar categorías');
     return res.json();
   },
 
   reorderProducts: async (items: any[]) => {
-    const res = await fetch(`${API_BASE}/admin/products/reorder`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ items }) });
+    const res = await authFetch(`${API_BASE}/admin/products/reorder`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ items }) });
     if (!res.ok) throw new Error('Error al reordenar productos');
     return res.json();
   },
 
   reorderProjects: async (items: any[]) => {
-    const res = await fetch(`${API_BASE}/admin/projects/reorder`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ items }) });
+    const res = await authFetch(`${API_BASE}/admin/projects/reorder`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ items }) });
     if (!res.ok) throw new Error('Error al reordenar obras');
     return res.json();
   },
@@ -398,7 +420,7 @@ export const adminApi = {
     const token = localStorage.getItem('admin_token');
     const formData = new FormData();
     Array.from(files).forEach(file => formData.append('files', file));
-    const res = await fetch(`${API_BASE}/admin/products/${productId}/media`, {
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media`, {
       method: 'POST',
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: formData
@@ -408,7 +430,7 @@ export const adminApi = {
   },
 
   addMediaFromLibrary: async (productId: string, urls: string[]) => {
-    const res = await fetch(`${API_BASE}/admin/products/${productId}/media-from-library`, {
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media-from-library`, {
       method: 'POST',
       headers: getAuthHeaders(),
       body: JSON.stringify({ urls })
@@ -418,49 +440,49 @@ export const adminApi = {
   },
 
   updateProductMedia: async (productId: string, mediaId: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
     if (!res.ok) throw new Error('Error al actualizar multimedia');
     return res.json();
   },
 
   deleteProductMedia: async (productId: string, mediaId: string) => {
-    const res = await fetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, { method: 'DELETE', headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, { method: 'DELETE', headers: getAuthHeaders() });
     if (!res.ok) throw new Error('Error al eliminar multimedia');
     return res.json();
   },
 
   getProductReviews: async () => {
-    const res = await fetch(`${API_BASE}/admin/product-reviews`, { headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/product-reviews`, { headers: getAuthHeaders() });
     if (!res.ok) throw new Error('Error al obtener reseñas de productos');
     return res.json();
   },
 
   createProductReview: async (productId: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/products/${productId}/reviews`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/reviews`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
     if (!res.ok) throw new Error('Error al crear reseña de producto');
     return res.json();
   },
 
   updateProductReview: async (id: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/product-reviews/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    const res = await authFetch(`${API_BASE}/admin/product-reviews/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
     if (!res.ok) throw new Error('Error al actualizar reseña de producto');
     return res.json();
   },
 
   deleteProductReview: async (id: string) => {
-    const res = await fetch(`${API_BASE}/admin/product-reviews/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/product-reviews/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
     if (!res.ok) throw new Error('Error al eliminar reseña de producto');
     return res.json();
   },
 
   getOrders: async () => {
-    const res = await fetch(`${API_BASE}/admin/orders`, { headers: getAuthHeaders() });
+    const res = await authFetch(`${API_BASE}/admin/orders`, { headers: getAuthHeaders() });
     if (!res.ok) throw new Error('Error al obtener pedidos');
     return res.json();
   },
 
   updateOrderStatus: async (id: string, data: any) => {
-    const res = await fetch(`${API_BASE}/admin/orders/${id}/status`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    const res = await authFetch(`${API_BASE}/admin/orders/${id}/status`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
     if (!res.ok) throw new Error('Error al actualizar pedido');
     return res.json();
   }

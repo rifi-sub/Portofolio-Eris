@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { Lock, Mail, ArrowRight, ShieldCheck } from 'lucide-react';
 
@@ -10,6 +10,8 @@ export const AdminLogin: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const { login } = useAdminAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isExpired = new URLSearchParams(location.search).get('expired') === '1';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,6 +71,22 @@ export const AdminLogin: React.FC = () => {
             Gestiona el portfolio de arte y tienda
           </p>
         </div>
+
+        {isExpired && !error && (
+          <div style={{
+            padding: '0.75rem 1rem',
+            backgroundColor: 'rgba(234, 179, 8, 0.15)',
+            border: '1px solid rgba(234, 179, 8, 0.35)',
+            borderRadius: '6px',
+            color: '#facc15',
+            fontSize: '0.85rem',
+            marginBottom: '1.5rem',
+            textAlign: 'center',
+            lineHeight: 1.4
+          }}>
+            Tu sesión ha expirado por seguridad. Por favor, vuelve a iniciar sesión para continuar.
+          </div>
+        )}
 
         {error && (
           <div style={{

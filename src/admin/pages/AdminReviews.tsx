@@ -132,6 +132,10 @@ export const AdminReviews: React.FC = () => {
 
       {loading ? (
         <div style={{ color: '#8E9BAE', textAlign: 'center', padding: '3rem' }}>Cargando reseñas...</div>
+      ) : reviews.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '3rem', color: '#A3998D', background: '#12100E', border: '1px solid rgba(197,160,89,0.2)', borderRadius: '8px' }}>
+          No hay reseñas registradas aún. Pulsa en "Añadir Reseña" para crear una.
+        </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
           {reviews.map((rev) => (

@@ -17,11 +17,39 @@ const AdminAuthContext = createContext<AdminAuthContextType>({
   logout: () => {},
 });
 
+function isTokenValid(token: string | null): boolean {
+  if (!token) return false;
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return false;
+    const payload = JSON.parse(atob(parts[1]));
+    if (!payload.exp) return true;
+    return Date.now() < payload.exp * 1000;
+  } catch {
+    return false;
+  }
+}
+
 export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [token, setToken] = useState<string | null>(localStorage.getItem('admin_token'));
-  const [user, setUser] = useState<any>(
-    localStorage.getItem('admin_user') ? JSON.parse(localStorage.getItem('admin_user')!) : null
-  );
+  const [token, setToken] = useState<string | null>(() => {
+    const savedToken = localStorage.getItem('admin_token');
+    if (savedToken && !isTokenValid(savedToken)) {
+      localStorage.removeItem('admin_token');
+      localStorage.removeItem('admin_user');
+      return null;
+    }
+    return savedToken;
+  });
+
+  const [user, setUser] = useState<any>(() => {
+    const savedToken = localStorage.getItem('admin_token');
+    if (!savedToken || !isTokenValid(savedToken)) return null;
+    try {
+      return localStorage.getItem('admin_user') ? JSON.parse(localStorage.getItem('admin_user')!) : null;
+    } catch {
+      return null;
+    }
+  });
 
   const login = async (email: string, pass: string) => {
     const data = await adminApi.login(email, pass);
@@ -38,8 +66,16 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     localStorage.removeItem('admin_user');
   };
 
+  React.useEffect(() => {
+    const handleExpired = () => {
+      logout();
+    };
+    window.addEventListener('admin:session-expired', handleExpired);
+    return () => window.removeEventListener('admin:session-expired', handleExpired);
+  }, []);
+
   return (
-    <AdminAuthContext.Provider value={{ token, user, isAuthenticated: !!token, login, logout }}>
+    <AdminAuthContext.Provider value={{ token, user, isAuthenticated: !!token && isTokenValid(token), login, logout }}>
       {children}
     </AdminAuthContext.Provider>
   );
