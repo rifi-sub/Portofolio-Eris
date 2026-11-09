@@ -1,0 +1,324 @@
+/* Editorial Artbook Styles for Professional Projects */
+.proyectos-page {
+  background-color: #faf7f2;
+  min-height: 100vh;
+  padding-bottom: 6rem;
+  color: #1a1510;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.proyectos-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem 2rem;
+}
+
+@media (max-width: 768px) {
+  .proyectos-container {
+    padding: 1.5rem 1rem 3rem 1rem;
+  }
+}
+
+/* Subtle Top Project Switcher Bar */
+.project-switcher-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+  flex-wrap: wrap;
+}
+
+.project-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.project-pill-btn {
+  background: transparent;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font-cinzel, 'Cinzel', serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: #63574b;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.project-pill-btn:hover {
+  border-color: #2e432c;
+  color: #1a1510;
+}
+
+.project-pill-btn.active {
+  background-color: #2e432c;
+  border-color: #2e432c;
+  color: #ffffff;
+}
+
+/* Main Editorial Header Section */
+.project-editorial-header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 860px) {
+  .project-editorial-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Left Title Block with Vertical Accent Bar */
+.project-title-block {
+  border-left: 3px solid #2e432c;
+  padding-left: 1.25rem;
+}
+
+.project-main-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 3.25rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #1a1d1a;
+  line-height: 1.05;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .project-main-title {
+    font-size: 2.25rem;
+  }
+}
+
+.project-subtitle {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: #3d433f;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Right Metadata Block */
+.project-meta-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.project-meta-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0.75rem;
+}
+
+.project-meta-label {
+  font-style: italic;
+  color: #63574b;
+  font-weight: 400;
+}
+
+.project-meta-value {
+  color: #1a1d1a;
+  font-weight: 500;
+}
+
+.project-meta-role-desc {
+  display: block;
+  font-size: 0.85rem;
+  color: #555e57;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  margin-top: 0.15rem;
+}
+
+/* Editorial Description Paragraph */
+.project-description-box {
+  margin: 1.75rem 0 3.5rem 0;
+}
+
+.project-description-text {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: #2c332e;
+  margin: 0;
+  max-width: 1050px;
+}
+
+/* Horizontal Sheets Section (Láminas) */
+.project-sheets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.project-sheet-card {
+  background-color: #faf7f2;
+  border: 1px solid #dcd5c8;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.project-sheet-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: #c7beaf;
+}
+
+/* Sheet Top Discreet Header Bar */
+.project-sheet-header-bar {
+  background-color: #f1ede5;
+  border-bottom: 1px solid #ded7ca;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.825rem;
+  color: #232a24;
+}
+
+@media (max-width: 600px) {
+  .project-sheet-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
+
+.project-sheet-number-title {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1e2620;
+  text-transform: uppercase;
+}
+
+.project-sheet-divider {
+  color: #a89f92;
+  font-weight: 300;
+}
+
+@media (max-width: 600px) {
+  .project-sheet-divider {
+    display: none;
+  }
+}
+
+.project-sheet-subtitle {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #4b544e;
+}
+
+/* Sheet Image Plate */
+.project-sheet-image-wrapper {
+  width: 100%;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.project-sheet-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.project-sheet-image-wrapper:hover .project-sheet-img {
+  transform: scale(1.008);
+}
+
+/* Bottom Botanical Divider and Next Project */
+.project-bottom-nav {
+  margin-top: 5rem;
+  padding-top: 2rem;
+}
+
+.project-botanical-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.botanical-line {
+  flex: 1;
+  height: 1px;
+  background-color: #2e432c;
+  opacity: 0.6;
+}
+
+.botanical-center-icon {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.project-next-prev-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-nav-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.project-nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.project-nav-label {
+  font-family: var(--font-cinzel, 'Cinzel', serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: #63574b;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.project-nav-target-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2e432c;
+  letter-spacing: 0.05em;
+}
+
+.project-all-link {
+  font-family: var(--font-cinzel, 'Cinzel', serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: #8c7d6d;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(140, 125, 109, 0.4);
+  padding-bottom: 2px;
+}
+
+.project-all-link:hover {
+  color: #1a1510;
+  border-bottom-color: #1a1510;
+}

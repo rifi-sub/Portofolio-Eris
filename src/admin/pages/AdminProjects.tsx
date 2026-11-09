@@ -11,7 +11,8 @@ export const AdminProjects: React.FC = () => {
   const [editingProject, setEditingProject] = useState<Partial<Project> | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showMediaPicker, setShowMediaPicker] = useState(false);
-  const [mediaTargetField, setMediaTargetField] = useState<'cover' | 'gallery'>('cover');
+  const [mediaTargetField, setMediaTargetField] = useState<'cover' | 'gallery' | 'sheet'>('cover');
+  const [targetSheetIndex, setTargetSheetIndex] = useState<number | null>(null);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [isCustomCategory, setIsCustomCategory] = useState(false);
   const [customCategoryInput, setCustomCategoryInput] = useState('');
@@ -613,13 +614,165 @@ export const AdminProjects: React.FC = () => {
               </div>
 
               <div>
-                <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>DESCRIPCIÓN DETALLADA</label>
+                <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+                  NOMBRE DEL PROYECTO / JUEGO / LIBRO (Metadata Editorial)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ej: Unannounced Fantasy RPG, Novela Gráfica..."
+                  value={editingProject.projectName || ''}
+                  onChange={(e) => setEditingProject({ ...editingProject, projectName: e.target.value })}
+                  style={{ width: '100%', padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#fff', outline: 'none', boxSizing: 'border-box' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>DESCRIPCIÓN DETALLADA / INTRODUCCIÓN EDITORIAL</label>
                 <textarea
                   rows={4}
                   value={editingProject.description || ''}
                   onChange={(e) => setEditingProject({ ...editingProject, description: e.target.value })}
                   style={{ width: '100%', padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#fff', outline: 'none', boxSizing: 'border-box', resize: 'vertical' }}
                 />
+              </div>
+
+              {/* LÁMINAS HORIZONTALES DEL ARTBOOK (Editorial Sheets) */}
+              <div style={{ backgroundColor: '#181512', padding: '1.25rem', borderRadius: '8px', border: '1px solid rgba(197,160,89,0.25)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <div>
+                    <h4 style={{ margin: 0, color: '#F3D89D', fontSize: '0.95rem', fontFamily: 'var(--font-serif, serif)' }}>
+                      Láminas Horizontales del Proyecto (Artbook Digital)
+                    </h4>
+                    <p style={{ margin: '0.2rem 0 0 0', color: '#A3998D', fontSize: '0.75rem' }}>
+                      Cada lámina se mostrará de gran formato una debajo de otra en scroll vertical.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const curSheets = Array.isArray(editingProject.sheets) ? [...editingProject.sheets] : [];
+                      const nextNum = String(curSheets.length + 1).padStart(2, '0');
+                      curSheets.push({
+                        id: `sheet-${Date.now()}`,
+                        number: nextNum,
+                        title: `LÁMINA ${nextNum}`,
+                        subtitle: '',
+                        imageUrl: ''
+                      });
+                      setEditingProject({ ...editingProject, sheets: curSheets });
+                    }}
+                    style={{ padding: '0.45rem 0.85rem', backgroundColor: '#C5A059', color: '#090807', border: 'none', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+                  >
+                    <Plus size={14} /> Añadir Lámina
+                  </button>
+                </div>
+
+                {(!editingProject.sheets || editingProject.sheets.length === 0) ? (
+                  <div style={{ textAlign: 'center', padding: '1.5rem', color: '#A3998D', fontSize: '0.8rem', border: '1px dashed rgba(197,160,89,0.2)', borderRadius: '6px' }}>
+                    No hay láminas añadidas aún. Si dejas esto vacío se utilizarán las imágenes de portada o galería.
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                    {editingProject.sheets.map((sheet, sIdx) => (
+                      <div key={sheet.id || sIdx} style={{ backgroundColor: '#0f0e0c', padding: '0.85rem 1rem', borderRadius: '6px', border: '1px solid rgba(197,160,89,0.2)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.65rem' }}>
+                          <span style={{ color: '#F3D89D', fontWeight: 600, fontSize: '0.85rem' }}>
+                            Lámina #{sIdx + 1}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const curSheets = [...(editingProject.sheets || [])];
+                              curSheets.splice(sIdx, 1);
+                              setEditingProject({ ...editingProject, sheets: curSheets });
+                            }}
+                            style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.75rem' }}
+                          >
+                            <Trash2 size={13} /> Eliminar lámina
+                          </button>
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '70px 1.2fr 1.5fr', gap: '0.65rem', marginBottom: '0.65rem' }}>
+                          <div>
+                            <label style={{ display: 'block', color: '#A3998D', fontSize: '0.7rem', marginBottom: '0.2rem' }}>Nº</label>
+                            <input
+                              type="text"
+                              placeholder="01"
+                              value={sheet.number || ''}
+                              onChange={(e) => {
+                                const curSheets = [...(editingProject.sheets || [])];
+                                curSheets[sIdx] = { ...curSheets[sIdx], number: e.target.value };
+                                setEditingProject({ ...editingProject, sheets: curSheets });
+                              }}
+                              style={{ width: '100%', padding: '0.5rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '4px', color: '#fff', fontSize: '0.8rem', boxSizing: 'border-box' }}
+                            />
+                          </div>
+                          <div>
+                            <label style={{ display: 'block', color: '#A3998D', fontSize: '0.7rem', marginBottom: '0.2rem' }}>TÍTULO CABECERA</label>
+                            <input
+                              type="text"
+                              placeholder="CHARACTER LINEUP"
+                              value={sheet.title || ''}
+                              onChange={(e) => {
+                                const curSheets = [...(editingProject.sheets || [])];
+                                curSheets[sIdx] = { ...curSheets[sIdx], title: e.target.value };
+                                setEditingProject({ ...editingProject, sheets: curSheets });
+                              }}
+                              style={{ width: '100%', padding: '0.5rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '4px', color: '#fff', fontSize: '0.8rem', boxSizing: 'border-box' }}
+                            />
+                          </div>
+                          <div>
+                            <label style={{ display: 'block', color: '#A3998D', fontSize: '0.7rem', marginBottom: '0.2rem' }}>SUBTÍTULO / DETALLE</label>
+                            <input
+                              type="text"
+                              placeholder="Main Cast · Final Designs & Poses"
+                              value={sheet.subtitle || ''}
+                              onChange={(e) => {
+                                const curSheets = [...(editingProject.sheets || [])];
+                                curSheets[sIdx] = { ...curSheets[sIdx], subtitle: e.target.value };
+                                setEditingProject({ ...editingProject, sheets: curSheets });
+                              }}
+                              style={{ width: '100%', padding: '0.5rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '4px', color: '#fff', fontSize: '0.8rem', boxSizing: 'border-box' }}
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label style={{ display: 'block', color: '#A3998D', fontSize: '0.7rem', marginBottom: '0.2rem' }}>IMAGEN DE LA LÁMINA</label>
+                          <div style={{ display: 'flex', gap: '0.5rem' }}>
+                            <input
+                              type="text"
+                              placeholder="/projects/project-01/sheet-01.png"
+                              value={sheet.imageUrl || ''}
+                              onChange={(e) => {
+                                const curSheets = [...(editingProject.sheets || [])];
+                                curSheets[sIdx] = { ...curSheets[sIdx], imageUrl: e.target.value };
+                                setEditingProject({ ...editingProject, sheets: curSheets });
+                              }}
+                              style={{ flex: 1, padding: '0.5rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '4px', color: '#fff', fontSize: '0.8rem', boxSizing: 'border-box' }}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTargetSheetIndex(sIdx);
+                                setMediaTargetField('sheet');
+                                setShowMediaPicker(true);
+                              }}
+                              style={{ padding: '0.5rem 0.85rem', backgroundColor: '#1E1B18', border: '1px solid rgba(197,160,89,0.3)', color: '#F3D89D', borderRadius: '4px', fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
+                            >
+                              <ImageIcon size={14} /> Elegir
+                            </button>
+                          </div>
+                          {sheet.imageUrl && (
+                            <div style={{ marginTop: '0.5rem', height: '60px', width: 'auto', display: 'inline-block', borderRadius: '4px', overflow: 'hidden', border: '1px solid rgba(197,160,89,0.2)' }}>
+                              <img src={getMediaUrl(sheet.imageUrl)} alt="Lámina preview" style={{ height: '100%', objectFit: 'contain' }} />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -660,6 +813,12 @@ export const AdminProjects: React.FC = () => {
         onSelectUrl={(url) => {
           if (mediaTargetField === 'cover' && editingProject) {
             setEditingProject({ ...editingProject, coverImage: url });
+          } else if (mediaTargetField === 'sheet' && editingProject && targetSheetIndex !== null) {
+            const curSheets = [...(editingProject.sheets || [])];
+            if (curSheets[targetSheetIndex]) {
+              curSheets[targetSheetIndex] = { ...curSheets[targetSheetIndex], imageUrl: url };
+              setEditingProject({ ...editingProject, sheets: curSheets });
+            }
           }
         }}
       />

@@ -1,4 +1,4 @@
-import type { Service, Project, Product, WorkflowStep, FAQItem } from '../types';
+import type { Service, Project, Product, WorkflowStep, FAQItem, GalleryCategory, Illustration } from '../types';
 
 export const mockServices: Service[] = [
   {
@@ -92,6 +92,53 @@ export const mockServices: Service[] = [
 ];
 
 export const mockProjects: Project[] = [
+  {
+    id: 'proj-01-lumen',
+    slug: 'project-01',
+    title: 'PROJECT 01',
+    subtitle: 'Character Design · Visual Development',
+    client: 'Lumen Games',
+    role: 'Concept Artist (Character Design, Costumes, Props, Visual Development)',
+    projectName: 'Unannounced Fantasy RPG',
+    description: 'Character design and visual development for a narrative fantasy RPG. Defining the main cast, their silhouettes, costumes, key props and color direction, exploring a painterly, historical-fantasy aesthetic.',
+    coverImage: '/projects/project-01/sheet-01.png',
+    sheets: [
+      {
+        id: 'sheet-1',
+        number: '01',
+        title: 'CHARACTER LINEUP',
+        subtitle: 'Main Cast · Final Designs & Poses',
+        imageUrl: '/projects/project-01/sheet-01.png'
+      },
+      {
+        id: 'sheet-2',
+        number: '02',
+        title: 'COSTUMES & TURNAROUNDS',
+        subtitle: 'Design Details · Construction · 360° View',
+        imageUrl: '/projects/project-01/sheet-02.png'
+      },
+      {
+        id: 'sheet-3',
+        number: '03',
+        title: 'PROPS & COLOR EXPLORATIONS',
+        subtitle: 'Key Props · Palette Studies · Mood & Variations',
+        imageUrl: '/projects/project-01/sheet-03.png'
+      }
+    ],
+    gallery: [
+      '/projects/project-01/sheet-01.png',
+      '/projects/project-01/sheet-02.png',
+      '/projects/project-01/sheet-03.png'
+    ],
+    serviceIds: ['srv-2', 'srv-3'],
+    category: 'Personajes',
+    year: '2024',
+    software: ['Photoshop', 'Procreate'],
+    featured: true,
+    active: true,
+    order: 0,
+    tags: ['Concept Art', 'Character Design', 'Fantasy RPG']
+  },
   {
     id: 'proj-1',
     slug: 'la-flor-y-la-niebla',
@@ -363,5 +410,160 @@ export const mockFAQs: FAQItem[] = [
     category: 'store',
     question: '¿Cómo recibo los productos digitales comprados en la tienda?',
     answer: 'Tras completar el pago, recibirás de forma inmediata un enlace de descarga segura en tu correo electrónico con validez permanente.'
+  }
+];
+
+export const mockGalleryCategories: GalleryCategory[] = [
+  { id: 'cat-editorial', name: 'Editorial', slug: 'editorial', order: 0, active: true },
+  { id: 'cat-character', name: 'Character Design', slug: 'character-design', order: 1, active: true },
+  { id: 'cat-fanart', name: 'Fan Art', slug: 'fan-art', order: 2, active: true },
+  { id: 'cat-fantasy', name: 'Fantasy', slug: 'fantasy', order: 3, active: true },
+  { id: 'cat-sketches', name: 'Sketches', slug: 'sketches', order: 4, active: true }
+];
+
+export const mockIllustrations: Illustration[] = [
+  {
+    id: 'ill-1',
+    slug: 'the-spring-elf',
+    title: 'The Spring Elf',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/the-spring-elf.png',
+    order: 0,
+    active: true
+  },
+  {
+    id: 'ill-2',
+    slug: 'wanderer-of-arlen',
+    title: 'Wanderer of Arlen',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/wanderer-of-arlen.png',
+    order: 1,
+    active: true
+  },
+  {
+    id: 'ill-3',
+    slug: 'moonward-captain',
+    title: 'Moonward Captain',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/moonward-captain.png',
+    order: 2,
+    active: true
+  },
+  {
+    id: 'ill-4',
+    slug: 'the-forest-witch',
+    title: 'The Forest Witch',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/the-forest-witch.png',
+    order: 3,
+    active: true
+  },
+  {
+    id: 'ill-5',
+    slug: 'elven-prince',
+    title: 'Elven Prince',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/elven-prince.png',
+    order: 4,
+    active: true
+  },
+  {
+    id: 'ill-6',
+    slug: 'northern-scout',
+    title: 'Northern Scout',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/northern-scout.png',
+    order: 5,
+    active: true
+  },
+  {
+    id: 'ill-7',
+    slug: 'the-healer',
+    title: 'The Healer',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/the-healer.png',
+    order: 6,
+    active: true
+  },
+  {
+    id: 'ill-8',
+    slug: 'shadow-count',
+    title: 'Shadow Count',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/shadow-count.png',
+    order: 7,
+    active: true
+  },
+  {
+    id: 'ill-9',
+    slug: 'dryad-of-the-glade',
+    title: 'Dryad of the Glade',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/dryad-of-the-glade.png',
+    order: 8,
+    active: true
+  },
+  {
+    id: 'ill-10',
+    slug: 'the-traveling-bard',
+    title: 'The Traveling Bard',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/the-traveling-bard.png',
+    order: 9,
+    active: true
+  },
+  {
+    id: 'ill-11',
+    slug: 'starlit-seer',
+    title: 'Starlit Seer',
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/starlit-seer.png',
+    order: 10,
+    active: true
+  },
+  {
+    id: 'ill-12',
+    slug: 'dragons-heir',
+    title: "Dragon's Heir",
+    categoryName: 'Character Design',
+    imageUrl: '/gallery/dragons-heir.png',
+    order: 11,
+    active: true
+  },
+  {
+    id: 'ill-13',
+    slug: 'la-flor-y-la-niebla',
+    title: 'La Flor y la Niebla',
+    categoryName: 'Editorial',
+    imageUrl: '/portfolio-hero.png',
+    order: 12,
+    active: true
+  },
+  {
+    id: 'ill-14',
+    slug: 'cronicas-del-destino',
+    title: 'Crónicas del Destino',
+    categoryName: 'Editorial',
+    imageUrl: '/srv-environment.png',
+    order: 13,
+    active: true
+  },
+  {
+    id: 'ill-15',
+    slug: 'el-jardin-de-los-susurros',
+    title: 'El Jardín de los Susurros',
+    categoryName: 'Editorial',
+    imageUrl: '/srv-editorial.png',
+    order: 14,
+    active: true
+  },
+  {
+    id: 'ill-16',
+    slug: 'ciudades-del-manana',
+    title: 'Ciudades del Mañana',
+    categoryName: 'Fantasy',
+    imageUrl: '/srv-props.png',
+    order: 15,
+    active: true
   }
 ];

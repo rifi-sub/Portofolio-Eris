@@ -2,155 +2,221 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Eye } from 'lucide-react';
 import { portfolioApi, getMediaUrl } from '../services/portfolioApi';
 import { ArtworkLightbox } from '../components/ui/ArtworkLightbox';
-import { BackButton } from '../components/ui/BackButton';
-import type { Project } from '../types';
+import type { GalleryCategory, Illustration, Project } from '../types';
 import './Portfolio.css';
 
 export const Portfolio: React.FC = () => {
-  const [artworks, setArtworks] = useState<Project[]>([]);
+  const [categories, setCategories] = useState<GalleryCategory[]>([]);
+  const [illustrations, setIllustrations] = useState<Illustration[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
+  const [selectedCategorySlug, setSelectedCategorySlug] = useState<string>('all');
   const [activeLightboxArtwork, setActiveLightboxArtwork] = useState<Project | null>(null);
 
   useEffect(() => {
-    portfolioApi.getProjects().then((data) => {
-      // Filter out inactive artworks if specified
-      const activeData = data.filter((p) => (p as any).active !== false);
-      // Sort by order if available
-      activeData.sort((a, b) => ((a as any).order || 99) - ((b as any).order || 99));
-      setArtworks(activeData);
+    let isMounted = true;
+
+    Promise.all([
+      portfolioApi.getGalleryCategories(),
+      portfolioApi.getIllustrations()
+    ]).then(([catsData, illsData]) => {
+      if (!isMounted) return;
+
+      const activeCats = catsData.filter((c) => c.active !== false);
+      activeCats.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+      const activeIlls = illsData.filter((i) => i.active !== false);
+      activeIlls.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+      setCategories(activeCats);
+      setIllustrations(activeIlls);
+
+      // Check if there is a 'character-design' category and select it by default,
+      // or default to 'all' / first category if preferred.
+      const charDesign = activeCats.find((c) => c.slug === 'character-design');
+      if (charDesign) {
+        setSelectedCategorySlug('character-design');
+      } else {
+        setSelectedCategorySlug('all');
+      }
+
       setLoading(false);
     });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  // Extraer categorías únicas disponibles
-  const categories = useMemo(() => {
-    const defaultCategories = ['Editorial', 'Personajes', 'Entornos', 'Retratos', 'Mascotas', 'Personal'];
-    const presentCategories = new Set<string>();
+  // Selected Category Object
+  const selectedCategory = useMemo(() => {
+    if (selectedCategorySlug === 'all') return null;
+    return categories.find((c) => c.slug === selectedCategorySlug) || null;
+  }, [categories, selectedCategorySlug]);
 
-    artworks.forEach((art) => {
-      if (art.category && art.category.trim()) {
-        presentCategories.add(art.category.trim());
+  // Selected Category Display Title
+  const activeTitle = useMemo(() => {
+    if (selectedCategorySlug === 'all') return 'All Illustrations';
+    return selectedCategory ? selectedCategory.name : 'Illustration Gallery';
+  }, [selectedCategorySlug, selectedCategory]);
+
+  // Filtered Illustrations
+  const filteredIllustrations = useMemo(() => {
+    if (selectedCategorySlug === 'all') return illustrations;
+    return illustrations.filter((ill) => {
+      if (ill.categoryId && selectedCategory && ill.categoryId === selectedCategory.id) {
+        return true;
       }
-    });
-
-    if (presentCategories.size === 0) {
-      return ['Todos', ...defaultCategories];
-    }
-
-    const ordered: string[] = [];
-    defaultCategories.forEach((cat) => {
-      if (presentCategories.has(cat)) {
-        ordered.push(cat);
-        presentCategories.delete(cat);
+      if (ill.categoryName && selectedCategory && ill.categoryName.toLowerCase() === selectedCategory.name.toLowerCase()) {
+        return true;
       }
+      if (ill.category?.slug === selectedCategorySlug) {
+        return true;
+      }
+      return false;
     });
-    presentCategories.forEach((cat) => ordered.push(cat));
+  }, [illustrations, selectedCategorySlug, selectedCategory]);
 
-    return ['Todos', ...ordered];
-  }, [artworks]);
-
-  // Filtrado de obras
-  const filteredArtworks = useMemo(() => {
-    if (selectedCategory === 'Todos') return artworks;
-    return artworks.filter((art) => art.category?.toLowerCase() === selectedCategory.toLowerCase());
-  }, [artworks, selectedCategory]);
+  // Transform filtered illustrations into Project interface for the existing ArtworkLightbox modal
+  const lightboxArtworks: Project[] = useMemo(() => {
+    return filteredIllustrations.map((ill) => ({
+      id: ill.id,
+      slug: ill.slug,
+      title: ill.title,
+      subtitle: ill.subtitle,
+      coverImage: ill.imageUrl,
+      category: ill.categoryName || ill.category?.name || 'Ilustración',
+      serviceIds: [],
+      description: ill.description
+    }));
+  }, [filteredIllustrations]);
 
   return (
-    <div className="portfolio-page">
-      {/* Top Controls & Header */}
-      <div className="portfolio-header-container">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <BackButton />
-          <span style={{ fontSize: '10px', letterSpacing: '0.3em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600 }}>
-            GALERÍA DE ILUSTRACIONES ✦ ILUSTRÍSIMA MAESTRA
-          </span>
-        </div>
-
-        <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
-          <h1
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: '3.25rem',
-              letterSpacing: '0.08em',
-              color: '#1a1510',
-              textTransform: 'uppercase',
-              marginBottom: '0.75rem',
-              fontWeight: 400,
-            }}
-          >
-            Portfolio
+    <div className="gallery-page-container">
+      {/* Centered Editorial Header Ornament & Title (Mockup Page 3) */}
+      <div className="gallery-editorial-header">
+        <div className="gallery-title-wrapper">
+          <span className="gallery-title-arrow">↠</span>
+          <h1 className="gallery-main-title">
+            ILLUSTRATION GALLERY
           </h1>
-          <div style={{ fontSize: '12px', color: '#C5A059', marginBottom: '0.75rem' }}>✦ — — — ✦</div>
-          <p style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#5c5247', textTransform: 'uppercase', lineHeight: 1.8, margin: 0 }}>
-            Una selección de encargos editoriales, diseño de personajes y obra artística personal.
-          </p>
+          <span className="gallery-title-arrow">↞</span>
         </div>
+      </div>
 
-        {/* Discreet Category Filters */}
-        <div className="portfolio-filters">
-          {categories.map((cat) => (
+      {/* Main Two-Column Layout */}
+      <div className="gallery-layout-grid">
+        {/* Left Column: Vertical Menu with Categories */}
+        <aside className="gallery-sidebar-categories">
+          <h2 className="categories-section-title">
+            CATEGORIES
+          </h2>
+
+          <div className="categories-menu-list">
+            {/* All Illustrations Category («Todas») */}
             <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`portfolio-filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+              onClick={() => setSelectedCategorySlug('all')}
+              className={`category-menu-btn ${selectedCategorySlug === 'all' ? 'active' : ''}`}
             >
-              {cat}
+              <span>All Illustrations</span>
+              <span className="category-count-badge">({illustrations.length})</span>
             </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Masonry Gallery */}
-      <div className="portfolio-gallery-container">
-        {loading ? (
-          <div style={{ textAlign: 'center', padding: '5rem', color: '#8c8073', fontSize: '12px', letterSpacing: '0.2em' }}>
-            CARGANDO GALERÍA...
-          </div>
-        ) : filteredArtworks.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '5rem', color: '#8c8073', fontSize: '12px' }}>
-            No hay ilustraciones en esta categoría por el momento.
-          </div>
-        ) : (
-          <div className="portfolio-masonry-grid">
-            {filteredArtworks.map((art) => (
-              <div
-                key={art.id}
-                className="portfolio-masonry-item"
-                onClick={() => setActiveLightboxArtwork(art)}
-              >
-                <div className="portfolio-item-wrapper">
-                  <img
-                    src={getMediaUrl(art.coverImage)}
-                    alt={art.title}
-                    loading="lazy"
-                    className="portfolio-item-image"
-                  />
+            {/* Dynamic Categories */}
+            {categories.map((cat) => {
+              const count = illustrations.filter((i) => {
+                if (i.categoryId === cat.id) return true;
+                if (i.categoryName && i.categoryName.toLowerCase() === cat.name.toLowerCase()) return true;
+                if (i.category?.slug === cat.slug) return true;
+                return false;
+              }).length;
 
-                  {/* Hover Overlay */}
-                  <div className="portfolio-item-overlay">
-                    <div className="portfolio-item-content">
-                      <span className="portfolio-item-category">
-                        {art.category || 'Ilustración'}
-                      </span>
-                      <h3 className="portfolio-item-title">{art.title}</h3>
-                      <div className="portfolio-item-action">
-                        <Eye size={14} />
-                        <span>Ver Obra Completa</span>
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategorySlug(cat.slug)}
+                  className={`category-menu-btn ${selectedCategorySlug === cat.slug ? 'active' : ''}`}
+                >
+                  <span>{cat.name}</span>
+                  {count > 0 && <span className="category-count-badge">({count})</span>}
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* Right Column: Mosaic with Illustrations */}
+        <main className="gallery-main-content">
+          <h2 className="category-heading-title">
+            {activeTitle}
+          </h2>
+
+          {loading ? (
+            <div style={{ textAlign: 'center', padding: '5rem', color: '#7a7367', fontSize: '11px', letterSpacing: '0.2em' }}>
+              CARGANDO ILUSTRACIONES...
+            </div>
+          ) : filteredIllustrations.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '5rem', color: '#7a7367', fontSize: '12px' }}>
+              No hay ilustraciones disponibles en esta categoría por el momento.
+            </div>
+          ) : (
+            <>
+              {/* Mosaic Grid (4 Columns Desktop matching Mockup) */}
+              <div className="gallery-mosaic-grid">
+                {filteredIllustrations.map((ill) => {
+                  const artworkItem: Project = {
+                    id: ill.id,
+                    slug: ill.slug,
+                    title: ill.title,
+                    subtitle: ill.subtitle,
+                    coverImage: ill.imageUrl,
+                    category: ill.categoryName || ill.category?.name || 'Ilustración',
+                    serviceIds: [],
+                    description: ill.description
+                  };
+
+                  return (
+                    <div
+                      key={ill.id}
+                      className="gallery-artwork-card"
+                      onClick={() => setActiveLightboxArtwork(artworkItem)}
+                    >
+                      <div className="artwork-image-frame">
+                        <img
+                          src={getMediaUrl(ill.imageUrl)}
+                          alt={ill.title}
+                          loading="lazy"
+                          className="artwork-img"
+                        />
+                        <div className="artwork-hover-overlay">
+                          <span className="artwork-view-tag">
+                            <Eye size={13} />
+                            <span>Ver Detalle</span>
+                          </span>
+                        </div>
                       </div>
+
+                      {/* Caption Title Below Image */}
+                      <span className="artwork-caption-title">
+                        {ill.title}
+                      </span>
                     </div>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
-            ))}
-          </div>
-        )}
+
+              {/* Works Count Footer (Mockup Page 3: "12 works") */}
+              <div className="gallery-bottom-counter">
+                {filteredIllustrations.length} {filteredIllustrations.length === 1 ? 'work' : 'works'}
+              </div>
+            </>
+          )}
+        </main>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal for Full Artwork Inspection */}
       <ArtworkLightbox
         artwork={activeLightboxArtwork}
-        artworks={filteredArtworks}
+        artworks={lightboxArtworks}
         onClose={() => setActiveLightboxArtwork(null)}
         onSelectArtwork={(art) => setActiveLightboxArtwork(art)}
       />

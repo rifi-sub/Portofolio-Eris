@@ -485,5 +485,82 @@ export const adminApi = {
     const res = await authFetch(`${API_BASE}/admin/orders/${id}/status`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
     if (!res.ok) throw new Error('Error al actualizar pedido');
     return res.json();
+  },
+
+  // --- CATEGORÍAS DE GALERÍA (ILUSTRACIONES) ---
+  getGalleryCategories: async () => {
+    const res = await authFetch(`${API_BASE}/admin/gallery-categories`, { headers: getAuthHeaders() });
+    if (!res.ok) throw new Error('Error al obtener categorías de galería');
+    return res.json();
+  },
+
+  createGalleryCategory: async (data: any) => {
+    const res = await authFetch(`${API_BASE}/admin/gallery-categories`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    if (!res.ok) throw new Error('Error al crear categoría de galería');
+    return res.json();
+  },
+
+  updateGalleryCategory: async (id: string, data: any) => {
+    const res = await authFetch(`${API_BASE}/admin/gallery-categories/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    if (!res.ok) throw new Error('Error al actualizar categoría de galería');
+    return res.json();
+  },
+
+  deleteGalleryCategory: async (id: string, reassignTo?: string) => {
+    const res = await authFetch(`${API_BASE}/admin/gallery-categories/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ reassignTo })
+    });
+    if (!res.ok) {
+      const error = await res.json().catch(() => ({}));
+      throw new Error(error.error || 'Error al eliminar categoría de galería');
+    }
+    return res.json();
+  },
+
+  reorderGalleryCategories: async (items: any[]) => {
+    const res = await authFetch(`${API_BASE}/admin/gallery-categories/reorder`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ items })
+    });
+    if (!res.ok) throw new Error('Error al reordenar categorías de galería');
+    return res.json();
+  },
+
+  // --- ILUSTRACIONES DE GALERÍA ---
+  getIllustrations: async () => {
+    const res = await authFetch(`${API_BASE}/admin/illustrations`, { headers: getAuthHeaders() });
+    if (!res.ok) throw new Error('Error al obtener ilustraciones');
+    return res.json();
+  },
+
+  createIllustration: async (data: any) => {
+    const res = await authFetch(`${API_BASE}/admin/illustrations`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    if (!res.ok) throw new Error('Error al crear ilustración');
+    return res.json();
+  },
+
+  updateIllustration: async (id: string, data: any) => {
+    const res = await authFetch(`${API_BASE}/admin/illustrations/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
+    if (!res.ok) throw new Error('Error al actualizar ilustración');
+    return res.json();
+  },
+
+  deleteIllustration: async (id: string) => {
+    const res = await authFetch(`${API_BASE}/admin/illustrations/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
+    if (!res.ok) throw new Error('Error al eliminar ilustración');
+    return res.json();
+  },
+
+  reorderIllustrations: async (items: any[]) => {
+    const res = await authFetch(`${API_BASE}/admin/illustrations/reorder`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ items })
+    });
+    if (!res.ok) throw new Error('Error al reordenar ilustraciones');
+    return res.json();
   }
 };

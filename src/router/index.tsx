@@ -3,9 +3,9 @@ import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import { Layout } from '../components/layout/Layout';
 import { Home } from '../pages/Home';
 import { Portfolio } from '../pages/Portfolio';
+import { Proyectos } from '../pages/Proyectos';
 import { Servicios } from '../pages/Servicios';
 import { DetalleServicio } from '../pages/DetalleServicio';
-import { FichaProyecto } from '../pages/FichaProyecto';
 import { SolicitarPresupuesto } from '../pages/SolicitarPresupuesto';
 import { ProcesoDeTrabajo } from '../pages/ProcesoDeTrabajo';
 import { Contrato } from '../pages/Contrato';
@@ -33,6 +33,8 @@ import { AdminMediaLibrary } from '../admin/pages/AdminMediaLibrary';
 import { AdminReviews } from '../admin/pages/AdminReviews';
 import { AdminCommissions } from '../admin/pages/AdminCommissions';
 import { AdminCategories } from '../admin/pages/AdminCategories';
+import { AdminGalleryCategories } from '../admin/pages/AdminGalleryCategories';
+import { AdminIllustrations } from '../admin/pages/AdminIllustrations';
 import { AdminOrders } from '../admin/pages/AdminOrders';
 
 // Wrapper that renders Layout with nested routes via <Outlet>
@@ -62,9 +64,17 @@ export const AppRouter: React.FC = () => {
 
           {/* All public routes share standard Layout */}
           <Route element={<WithLayout />}>
-            {/* Dedicated Portfolio Gallery */}
+            {/* 1. Proyectos Profesionales (Projects - Artbook Editorial) */}
+            <Route path="/proyectos" element={<Proyectos />} />
+            <Route path="/proyectos/:proyectoSlug" element={<Proyectos />} />
+            <Route path="/projects" element={<Proyectos />} />
+            <Route path="/projects/:proyectoSlug" element={<Proyectos />} />
+
+            {/* 2. Galería de Ilustraciones (Illustration Gallery - Mosaico por Categorías) */}
             <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/portfolio/:proyectoSlug" element={<FichaProyecto />} />
+            <Route path="/galeria" element={<Portfolio />} />
+            <Route path="/gallery" element={<Portfolio />} />
+            <Route path="/portfolio/:proyectoSlug" element={<Proyectos />} />
 
             {/* Dedicated Hiring Services */}
             <Route path="/servicios" element={<Servicios />} />
@@ -95,6 +105,8 @@ export const AppRouter: React.FC = () => {
           <Route element={<WithAdminLayout />}>
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/projects" element={<AdminProjects />} />
+            <Route path="/admin/illustrations" element={<AdminIllustrations />} />
+            <Route path="/admin/gallery-categories" element={<AdminGalleryCategories />} />
             <Route path="/admin/content" element={<AdminContentEditor />} />
             <Route path="/admin/services" element={<AdminServices />} />
             <Route path="/admin/products" element={<AdminProducts />} />

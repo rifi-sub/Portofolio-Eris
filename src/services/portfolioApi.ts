@@ -1,5 +1,5 @@
-import type { Service, Project, Product, ProductCategory, ProductReview, WorkflowStep, FAQItem } from '../types';
-import { mockServices, mockProjects, mockProducts, mockWorkflowSteps, mockFAQs } from '../data/mockData';
+import type { Service, Project, Product, ProductCategory, ProductReview, WorkflowStep, FAQItem, GalleryCategory, Illustration } from '../types';
+import { mockServices, mockProjects, mockProducts, mockWorkflowSteps, mockFAQs, mockGalleryCategories, mockIllustrations } from '../data/mockData';
 
 export const getApiBase = () => {
   if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
@@ -19,6 +19,11 @@ export const getMediaUrl = (url?: string) => {
   if (
     url.startsWith('/assets/') ||
     url.startsWith('/def/') ||
+    url.startsWith('/projects/') ||
+    url.startsWith('/gallery/') ||
+    url.startsWith('/botanical-') ||
+    url.startsWith('/header_') ||
+    url.startsWith('/divider_') ||
     url === '/portfolio-hero.png' ||
     url.startsWith('/srv-') ||
     url.startsWith('/proc-') ||
@@ -75,11 +80,31 @@ export interface ContentSection {
 
 // Transformadores para desempaquetar JSON strings de Prisma si aplica
 function parseProject(p: any): Project {
+  let sheets = p.sheets;
+  if (typeof sheets === 'string') {
+    try {
+      sheets = JSON.parse(sheets || '[]');
+    } catch {
+      sheets = [];
+    }
+  }
+  const gallery = typeof p.gallery === 'string' ? JSON.parse(p.gallery || '[]') : (p.gallery || []);
+  if ((!sheets || sheets.length === 0) && Array.isArray(gallery) && gallery.length > 0) {
+    sheets = gallery.map((img: string, idx: number) => ({
+      id: `sheet-${idx + 1}`,
+      number: String(idx + 1).padStart(2, '0'),
+      title: `LÁMINA ${String(idx + 1).padStart(2, '0')}`,
+      subtitle: p.title,
+      imageUrl: img
+    }));
+  }
+
   return {
     ...p,
+    sheets,
     serviceIds: typeof p.serviceIds === 'string' ? JSON.parse(p.serviceIds || '[]') : (p.serviceIds || []),
     software: typeof p.software === 'string' ? JSON.parse(p.software || '[]') : (p.software || []),
-    gallery: typeof p.gallery === 'string' ? JSON.parse(p.gallery || '[]') : (p.gallery || []),
+    gallery,
     tags: typeof p.tags === 'string' ? JSON.parse(p.tags || '[]') : (p.tags || []),
     testimonial: p.testimonialAuthor ? {
       author: p.testimonialAuthor,
@@ -139,6 +164,20 @@ export const portfolioApi = {
       // ignore
     }
     return mockProjects.find(p => p.slug === slug);
+  },
+
+  getGalleryCategories: async (): Promise<GalleryCategory[]> => {
+    return fetchWithFallback<GalleryCategory[]>(`${API_BASE}/gallery-categories`, mockGalleryCategories);
+  },
+
+  getIllustrations: async (categorySlug?: string): Promise<Illustration[]> => {
+    const url = categorySlug && categorySlug !== 'all' && categorySlug !== 'todas'
+      ? `${API_BASE}/illustrations?category=${encodeURIComponent(categorySlug)}`
+      : `${API_BASE}/illustrations`;
+    const fallbackFiltered = categorySlug && categorySlug !== 'all' && categorySlug !== 'todas'
+      ? mockIllustrations.filter(i => (i.categoryName?.toLowerCase() === categorySlug.toLowerCase() || i.category?.slug === categorySlug))
+      : mockIllustrations;
+    return fetchWithFallback<Illustration[]>(url, fallbackFiltered);
   },
 
   getServices: async (): Promise<Service[]> => {

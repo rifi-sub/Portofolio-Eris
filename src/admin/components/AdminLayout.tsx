@@ -15,12 +15,14 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const navItems = [
     { label: 'Dashboard', path: '/admin', icon: LayoutDashboard },
-    { label: 'Obras / Trabajos', path: '/admin/projects', icon: FolderKanban },
+    { label: 'Proyectos Profesionales', path: '/admin/projects', icon: FolderKanban },
+    { label: 'Galería Ilustraciones', path: '/admin/illustrations', icon: Image },
+    { label: 'Categorías Galería', path: '/admin/gallery-categories', icon: ListTree },
     { label: 'Seguimiento Encargos', path: '/admin/commissions', icon: ClipboardList },
     { label: 'Editor de Páginas', path: '/admin/content', icon: FileText },
     { label: 'Servicios', path: '/admin/services', icon: Wrench },
     { label: 'Tienda (Productos)', path: '/admin/products', icon: Package },
-    { label: 'Categorías', path: '/admin/categories', icon: ListTree },
+    { label: 'Categorías Tienda', path: '/admin/categories', icon: ListTree },
     { label: 'Pedidos', path: '/admin/orders', icon: ShoppingCart },
     { label: 'Reseñas & Opiniones', path: '/admin/reviews', icon: MessageSquare },
     { label: 'Biblioteca de Medios', path: '/admin/media', icon: Image },

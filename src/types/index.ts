@@ -17,10 +17,20 @@ export interface Service {
   faq?: { question: string; answer: string }[];
 }
 
+export interface ProjectSheet {
+  id: string;
+  number: string;
+  title: string;
+  subtitle?: string;
+  imageUrl: string;
+}
+
 export interface Project {
   id: string;
   slug: string;
   title: string;
+  projectName?: string; // Nombre específico del proyecto/juego/libro (ej: Unannounced Fantasy RPG)
+  sheets?: ProjectSheet[];
   serviceIds: string[]; // Association to multiple services (many-to-many)
   coverImage: string;
   // Optional project fields (conditionally rendered in UI)
@@ -43,6 +53,32 @@ export interface Project {
   };
   featured?: boolean;
   tags?: string[];
+  active?: boolean;
+  order?: number;
+}
+
+export interface GalleryCategory {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string;
+  active?: boolean;
+  order?: number;
+  _count?: { illustrations: number };
+}
+
+export interface Illustration {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle?: string;
+  imageUrl: string;
+  categoryId?: string;
+  categoryName?: string;
+  category?: GalleryCategory;
+  year?: string;
+  description?: string;
+  featured?: boolean;
   active?: boolean;
   order?: number;
 }

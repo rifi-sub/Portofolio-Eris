@@ -187,11 +187,11 @@ export const Home: React.FC = () => {
                 textShadow: '0 1px 6px rgba(0,0,0,0.9)'
               }}
             >
-              <li><Link to="/portfolio">Portfolio</Link></li>
+              <li><Link to="/proyectos">Proyectos</Link></li>
+              <li><Link to="/portfolio">Galería</Link></li>
               <li><Link to="/servicios">Servicios</Link></li>
               <li><Link to="/tienda">Tienda</Link></li>
               <li><Link to="/sobre-mi">Sobre Mí</Link></li>
-              <li><Link to="/proceso-de-trabajo">Proceso</Link></li>
             </ul>
             <Link
               to="/sobre-mi#contacto"
