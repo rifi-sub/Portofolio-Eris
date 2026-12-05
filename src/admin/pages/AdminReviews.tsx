@@ -100,9 +100,9 @@ export const AdminReviews: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontFamily: 'var(--font-serif, serif)', color: '#F3D89D', margin: 0 }}>
+          <h1 style={{ fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', fontFamily: 'var(--font-serif, serif)', color: '#F3D89D', margin: 0 }}>
             Gestión de Reseñas & Testimonios
           </h1>
           <p style={{ color: '#8E9BAE', fontSize: '0.85rem', margin: '0.25rem 0 0 0' }}>
@@ -137,7 +137,7 @@ export const AdminReviews: React.FC = () => {
           No hay reseñas registradas aún. Pulsa en "Añadir Reseña" para crear una.
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '1.5rem' }}>
           {reviews.map((rev) => (
             <div
               key={rev.id}
@@ -195,7 +195,7 @@ export const AdminReviews: React.FC = () => {
       {/* Modal Edición / Creación */}
       {isModalOpen && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
-          <div style={{ backgroundColor: '#121620', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '12px', width: '100%', maxWidth: '550px', padding: '2rem', maxHeight: '90vh', overflowY: 'auto' }}>
+          <div style={{ backgroundColor: '#121620', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '12px', width: '100%', maxWidth: '550px', padding: 'clamp(1rem, 3.5vw, 2rem)', maxHeight: '92dvh', overflowY: 'auto', boxSizing: 'border-box' }}>
             <h2 style={{ color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', marginTop: 0, marginBottom: '1.5rem' }}>
               {editingId ? 'Editar Reseña' : 'Añadir Nueva Reseña'}
             </h2>
@@ -208,11 +208,11 @@ export const AdminReviews: React.FC = () => {
                   required
                   value={formData.author}
                   onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                  style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                  style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', color: '#8E9BAE', fontSize: '0.8rem', marginBottom: '0.3rem' }}>Puesto / Rol</label>
                   <input
@@ -220,7 +220,7 @@ export const AdminReviews: React.FC = () => {
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     placeholder="Ej: Directora de Arte"
-                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                   />
                 </div>
 
@@ -231,7 +231,7 @@ export const AdminReviews: React.FC = () => {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Ej: Editorial Planeta"
-                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                   />
                 </div>
               </div>
@@ -244,7 +244,7 @@ export const AdminReviews: React.FC = () => {
                   max={5}
                   value={formData.rating}
                   onChange={(e) => setFormData({ ...formData, rating: parseInt(e.target.value) || 5 })}
-                  style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                  style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                 />
               </div>
 
@@ -255,24 +255,24 @@ export const AdminReviews: React.FC = () => {
                   rows={4}
                   value={formData.text}
                   onChange={(e) => setFormData({ ...formData, text: e.target.value })}
-                  style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                  style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                 />
               </div>
 
               <div>
                 <label style={{ display: 'block', color: '#8E9BAE', fontSize: '0.8rem', marginBottom: '0.3rem' }}>URL Foto de Avatar / Cliente</label>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <input
                     type="text"
                     value={formData.avatarUrl}
                     onChange={(e) => setFormData({ ...formData, avatarUrl: e.target.value })}
-                    style={{ flex: 1, padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                    style={{ flex: '1 1 180px', minWidth: 0, padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                   />
-                  <button type="button" onClick={() => setShowMediaPicker(true)} style={{ backgroundColor: 'rgba(197,160,89,0.15)', color: '#F3D89D', border: '1px solid rgba(197,160,89,0.3)', padding: '0 0.85rem', borderRadius: '6px', cursor: 'pointer' }}>Elegir</button>
+                  <button type="button" onClick={() => setShowMediaPicker(true)} style={{ backgroundColor: 'rgba(197,160,89,0.15)', color: '#F3D89D', border: '1px solid rgba(197,160,89,0.3)', padding: '0.65rem 0.85rem', borderRadius: '6px', cursor: 'pointer' }}>Elegir</button>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1rem' }}>
                 <button type="button" onClick={() => setIsModalOpen(false)} style={{ backgroundColor: 'transparent', color: '#8E9BAE', border: 'none', padding: '0.65rem 1.25rem', cursor: 'pointer' }}>Cancelar</button>
                 <button type="submit" style={{ backgroundColor: '#C5A059', color: '#0A0D14', border: 'none', padding: '0.65rem 1.25rem', borderRadius: '6px', fontWeight: 600, cursor: 'pointer' }}>Guardar Reseña</button>
               </div>

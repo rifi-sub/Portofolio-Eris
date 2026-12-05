@@ -35,7 +35,7 @@ export const AdminLogin: React.FC = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '2rem',
+      padding: '1rem',
       boxSizing: 'border-box'
     }}>
       <div style={{
@@ -44,7 +44,7 @@ export const AdminLogin: React.FC = () => {
         backgroundColor: '#12100E',
         border: '1px solid rgba(197,160,89,0.4)',
         borderRadius: '12px',
-        padding: '2.5rem',
+        padding: 'clamp(1.25rem, 4vw, 2.5rem)',
         boxShadow: '0 25px 50px rgba(0,0,0,0.8)',
         boxSizing: 'border-box'
       }}>

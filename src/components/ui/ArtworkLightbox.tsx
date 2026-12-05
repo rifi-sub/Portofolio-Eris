@@ -230,16 +230,17 @@ export const ArtworkLightbox: React.FC<ArtworkLightboxProps> = ({
           background: 'rgba(18, 16, 14, 0.85)',
           border: '1px solid rgba(197, 160, 89, 0.3)',
           borderRadius: '8px',
-          padding: '1.25rem 2rem',
+          padding: 'clamp(0.9rem, 3vw, 1.25rem) clamp(1rem, 3vw, 2rem)',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '1.5rem',
+          gap: '1rem',
           backdropFilter: 'blur(8px)',
+          boxSizing: 'border-box',
         }}
       >
-        <div style={{ flex: 1, minWidth: '280px' }}>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.35rem' }}>
             <span
               style={{

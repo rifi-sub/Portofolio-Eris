@@ -100,9 +100,9 @@ export const AdminServices: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
-          <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: '2rem' }}>
+          <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: 'clamp(1.35rem, 4vw, 2rem)' }}>
             Gestión de Servicios
           </h1>
           <p style={{ color: '#A3998D', margin: '0.5rem 0 0', fontSize: '0.95rem' }}>
@@ -132,7 +132,7 @@ export const AdminServices: React.FC = () => {
       {loading ? (
         <div style={{ textAlign: 'center', padding: '3rem', color: '#A3998D' }}>Cargando servicios...</div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
           {services.map((s: any) => (
             <div
               key={s.id}
@@ -157,7 +157,7 @@ export const AdminServices: React.FC = () => {
                 </span>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.4rem', justifyContent: 'flex-end', paddingTop: '1rem', borderTop: '1px solid rgba(197,160,89,0.15)', marginTop: '1rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', justifyContent: 'flex-end', paddingTop: '1rem', borderTop: '1px solid rgba(197,160,89,0.15)', marginTop: '1rem' }}>
                 <button
                   title="Cambiar visibilidad"
                   onClick={() => handleToggleVisibility(s.id, s.active !== false)}
@@ -192,8 +192,8 @@ export const AdminServices: React.FC = () => {
 
       {/* Modal */}
       {isModalOpen && editingService && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
-          <div style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.4)', borderRadius: '12px', width: '100%', maxWidth: '600px', maxHeight: '90vh', overflowY: 'auto', padding: '2rem', boxSizing: 'border-box' }}>
+        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+          <div style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.4)', borderRadius: '12px', width: '100%', maxWidth: '600px', maxHeight: '92dvh', overflowY: 'auto', padding: 'clamp(1rem, 3.5vw, 2rem)', boxSizing: 'border-box' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid rgba(197,160,89,0.2)', paddingBottom: '1rem' }}>
               <h2 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: '1.4rem' }}>
                 {editingService.id ? 'Editar Servicio' : 'Nuevo Servicio'}
@@ -225,7 +225,7 @@ export const AdminServices: React.FC = () => {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>PRECIO DESDE (€)</label>
                   <input
@@ -249,13 +249,13 @@ export const AdminServices: React.FC = () => {
               {/* Imagen de Portada del Servicio */}
               <div>
                 <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>IMAGEN DE PORTADA DEL SERVICIO</label>
-                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
                   <input
                     type="text"
                     value={editingService.coverImage || ''}
                     onChange={(e) => setEditingService({ ...editingService, coverImage: e.target.value })}
                     placeholder="/srv-editorial.png o URL de la biblioteca"
-                    style={{ flex: 1, padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#fff', outline: 'none', boxSizing: 'border-box' }}
+                    style={{ flex: '1 1 200px', minWidth: 0, padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#fff', outline: 'none', boxSizing: 'border-box' }}
                   />
                   <button
                     type="button"
@@ -287,7 +287,7 @@ export const AdminServices: React.FC = () => {
                 />
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginTop: '1rem' }}>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}

@@ -44,7 +44,7 @@ export const AdminMediaLibrary: React.FC = () => {
   return (
     <div>
       <div style={{ marginBottom: '2rem' }}>
-        <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: '2rem' }}>
+        <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: 'clamp(1.35rem, 4vw, 2rem)' }}>
           Biblioteca de Medios & Archivos
         </h1>
         <p style={{ color: '#A3998D', margin: '0.5rem 0 0', fontSize: '0.95rem' }}>
@@ -63,7 +63,7 @@ export const AdminMediaLibrary: React.FC = () => {
           No hay archivos guardados en la biblioteca.
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 145px), 1fr))', gap: '1.25rem' }}>
           {mediaItems.map((item) => {
             const fullUrl = getMediaUrl(item.url);
             return (

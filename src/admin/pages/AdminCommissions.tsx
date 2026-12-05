@@ -89,20 +89,17 @@ export const AdminCommissions: React.FC = () => {
               return (
                 <div
                   key={comm.id}
+                  className="im-resp-commission-row"
                   style={{
                     backgroundColor: '#121620',
                     border: '1px solid rgba(197,160,89,0.25)',
                     borderRadius: '8px',
-                    padding: '1.5rem',
-                    display: 'grid',
-                    gridTemplateColumns: '1.2fr 1fr 0.8fr 0.5fr',
-                    gap: '1.5rem',
-                    alignItems: 'center'
+                    padding: 'clamp(1rem, 3vw, 1.5rem)',
                   }}
                 >
                   {/* Detalles del Cliente & Proyecto */}
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.35rem' }}>
                       <span style={{ fontSize: '1.1rem', fontWeight: 600, color: '#F3D89D' }}>{comm.projectName}</span>
                       <span style={{ fontSize: '10px', backgroundColor: 'rgba(197,160,89,0.15)', color: '#C5A059', padding: '0.15rem 0.5rem', borderRadius: '4px', border: '1px solid rgba(197,160,89,0.3)' }}>
                         {comm.serviceType}
@@ -176,7 +173,7 @@ export const AdminCommissions: React.FC = () => {
       {/* Modal Gestionar Encargo & Presupuesto */}
       {editingCommission && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
-          <div style={{ backgroundColor: '#121620', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '12px', width: '100%', maxWidth: '600px', maxHeight: '90vh', overflowY: 'auto', padding: '2rem', boxSizing: 'border-box' }}>
+          <div style={{ backgroundColor: '#121620', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '12px', width: '100%', maxWidth: '600px', maxHeight: '92dvh', overflowY: 'auto', padding: 'clamp(1rem, 3.5vw, 2rem)', boxSizing: 'border-box' }}>
             <h2 style={{ color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', marginTop: 0, marginBottom: '0.5rem' }}>
               Gestión Integral del Encargo
             </h2>
@@ -185,7 +182,7 @@ export const AdminCommissions: React.FC = () => {
             </p>
 
             <form onSubmit={handleUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', color: '#8E9BAE', fontSize: '0.8rem', marginBottom: '0.35rem' }}>Fase Actual del Proyecto *</label>
                   <select
@@ -231,13 +228,13 @@ export const AdminCommissions: React.FC = () => {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', color: '#8E9BAE', fontSize: '0.8rem', marginBottom: '0.35rem' }}>Precio Total del Presupuesto (€)</label>
                   <input
                     type="number"
                     defaultValue={900}
-                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                   />
                 </div>
                 <div>
@@ -245,12 +242,12 @@ export const AdminCommissions: React.FC = () => {
                   <input
                     type="number"
                     defaultValue={15}
-                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px' }}
+                    style={{ width: '100%', padding: '0.65rem', backgroundColor: '#0A0D14', border: '1px solid rgba(197,160,89,0.3)', color: '#E2E8F0', borderRadius: '6px', boxSizing: 'border-box' }}
                   />
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.5rem' }}>
                 <button type="button" onClick={() => setEditingCommission(null)} style={{ backgroundColor: 'transparent', color: '#8E9BAE', border: 'none', padding: '0.65rem 1.25rem', cursor: 'pointer' }}>Cancelar</button>
                 <button type="submit" style={{ backgroundColor: '#C5A059', color: '#0A0D14', border: 'none', padding: '0.65rem 1.25rem', borderRadius: '6px', fontWeight: 700, cursor: 'pointer' }}>Guardar Cambios</button>
               </div>

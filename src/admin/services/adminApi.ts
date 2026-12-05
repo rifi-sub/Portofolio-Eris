@@ -11,11 +11,13 @@ const API_BASE = getApiBase();
 // Resuelve URLs de media relativas al dominio correcto del backend
 export function getMediaUrl(url?: string): string {
   if (!url) return '';
-  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return url;
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('blob:')) return url;
 
   if (
     url.startsWith('/assets/') ||
     url.startsWith('/def/') ||
+    url.startsWith('/projects/') ||
+    url.startsWith('/gallery/') ||
     url === '/portfolio-hero.png' ||
     url.startsWith('/srv-') ||
     url.startsWith('/proc-') ||
@@ -73,6 +75,27 @@ function getAuthHeaders() {
     'Content-Type': 'application/json',
     ...(token ? { 'Authorization': `Bearer ${token}` } : {})
   };
+}
+
+async function parseJsonResponse(res: Response, defaultError: string) {
+  const text = await res.text().catch(() => '');
+  let data: any = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = null;
+    }
+  }
+  if (!res.ok) {
+    const trimmed = text.trim();
+    const message =
+      (data && (data.error || data.message)) ||
+      (trimmed && !trimmed.startsWith('<') ? trimmed : '') ||
+      defaultError;
+    throw new Error(message);
+  }
+  return data ?? { success: true };
 }
 
 export const adminApi = {
@@ -425,8 +448,7 @@ export const adminApi = {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: formData
     });
-    if (!res.ok) throw new Error('Error al subir multimedia del producto');
-    return res.json();
+    return parseJsonResponse(res, 'Error al subir multimedia del producto');
   },
 
   addMediaFromLibrary: async (productId: string, urls: string[]) => {
@@ -435,20 +457,45 @@ export const adminApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify({ urls })
     });
-    if (!res.ok) throw new Error('Error al añadir media desde biblioteca');
-    return res.json();
+    return parseJsonResponse(res, 'Error al añadir media desde biblioteca');
   },
 
   updateProductMedia: async (productId: string, mediaId: string, data: any) => {
-    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
-    if (!res.ok) throw new Error('Error al actualizar multimedia');
-    return res.json();
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(data)
+    });
+    return parseJsonResponse(res, 'Error al actualizar multimedia');
   },
 
   deleteProductMedia: async (productId: string, mediaId: string) => {
-    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, { method: 'DELETE', headers: getAuthHeaders() });
-    if (!res.ok) throw new Error('Error al eliminar multimedia');
-    return res.json();
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders()
+    });
+    return parseJsonResponse(res, 'Error al eliminar multimedia');
+  },
+
+  reorderProductMedia: async (productId: string, items: Array<{ id: string; order: number }>) => {
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/reorder`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ items })
+    });
+    return parseJsonResponse(res, 'Error al reordenar multimedia');
+  },
+
+  replaceProductMedia: async (productId: string, mediaId: string, file: File) => {
+    const token = localStorage.getItem('admin_token');
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await authFetch(`${API_BASE}/admin/products/${productId}/media/${mediaId}/replace`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData
+    });
+    return parseJsonResponse(res, 'Error al sustituir archivo multimedia');
   },
 
   getProductReviews: async () => {

@@ -33,18 +33,18 @@ export const FichaProducto: React.FC = () => {
         </Link>
 
         {/* Product Details Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '3.5rem', alignItems: 'start' }}>
+        <div className="im-resp-2col-wide" style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 'clamp(1.5rem, 4vw, 3.5rem)', alignItems: 'start' }}>
           {/* Product Image Gallery */}
           <ProductGallery title={producto.title} coverImage={producto.coverImage} media={producto.media} />
 
           {/* Product Information */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span className="section-subtitle">{producto.category}</span>
-            <h1 className="page-title" style={{ fontSize: '2.75rem', marginBottom: '1rem' }}>
+            <h1 className="page-title" style={{ fontSize: 'clamp(1.65rem, 6vw, 2.75rem)', marginBottom: '1rem' }}>
               {producto.title}
             </h1>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
               <span style={{ fontFamily: 'var(--font-cinzel)', fontSize: '2rem', color: '#1a1510', fontWeight: 600 }}>
                 {producto.price.toFixed(2)} €
               </span>
@@ -74,12 +74,12 @@ export const FichaProducto: React.FC = () => {
             </div>
 
             {/* Purchase CTA */}
-            <div style={{ display: 'flex', gap: '1rem' }}>
-               <button className="btn-gold-primary" style={{ flex: 1 }} onClick={() => { addItem(producto); alert('Producto añadido a la cesta'); }}>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+               <button className="btn-gold-primary" style={{ flex: '1 1 200px' }} onClick={() => { addItem(producto); alert('Producto añadido a la cesta'); }}>
                 <ShoppingBag size={16} />
                 <span>AÑADIR A LA CESTA</span>
               </button>
-              <Link to="/contacto" className="btn-gold-outline">
+              <Link to="/contacto" className="btn-gold-outline" style={{ flex: '1 1 180px' }}>
                 <span>CONSULTAR ENCARGO</span>
               </Link>
             </div>

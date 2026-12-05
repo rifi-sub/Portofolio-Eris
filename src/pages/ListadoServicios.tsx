@@ -27,19 +27,14 @@ export const ListadoServicios: React.FC = () => {
     <div style={{ backgroundColor: '#fcfaf7', color: '#2c251e', minHeight: '100vh', fontFamily: 'var(--font-sans)' }}>
       {/* BEGIN: Hero Section */}
       <section
+        className="im-resp-hero-grid-alt im-section-pad"
         style={{
           position: 'relative',
-          maxWidth: '1360px',
-          margin: '0 auto',
-          padding: '3rem 3rem 4rem 3rem',
-          display: 'grid',
-          gridTemplateColumns: '80px 1fr 1.1fr 60px',
-          alignItems: 'center',
-          gap: '2rem',
+          paddingTop: '2.5rem',
         }}
       >
         {/* Far Left Index & Vertical Dots */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', color: '#C5A059', fontSize: '11px' }}>
+        <div className="im-hide-mobile" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', color: '#C5A059', fontSize: '11px' }}>
           <span style={{ fontWeight: 600 }}>01</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#C5A059' }} />
@@ -51,7 +46,7 @@ export const ListadoServicios: React.FC = () => {
         </div>
 
         {/* Hero Left Content */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <span style={{ fontSize: '10px', letterSpacing: '0.35em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '1rem' }}>
             {hero.subtitle || 'BIENVENIDO A MI PORTFOLIO'}
           </span>
@@ -59,16 +54,17 @@ export const ListadoServicios: React.FC = () => {
           <h1
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: '3.75rem',
+              fontSize: 'clamp(1.85rem, 7vw, 3.75rem)',
               lineHeight: 1.1,
               letterSpacing: '0.08em',
               color: '#1a1510',
               textTransform: 'uppercase',
               marginBottom: '1.75rem',
               fontWeight: 400,
+              wordBreak: 'break-word',
             }}
           >
-            {hero.title || 'ILUSTRÍSIMA MAESTRA'} <span style={{ fontSize: '2rem', color: '#C5A059', verticalAlign: 'super' }}>✦</span>
+            {hero.title || 'ILUSTRÍSIMA MAESTRA'} <span style={{ fontSize: 'clamp(1.25rem, 4vw, 2rem)', color: '#C5A059', verticalAlign: 'super' }}>✦</span>
           </h1>
 
           <p style={{ fontSize: '12px', letterSpacing: '0.15em', color: '#5c5247', lineHeight: 1.8, marginBottom: '2.5rem', maxWidth: '380px', whiteSpace: 'pre-line' }}>
@@ -99,7 +95,8 @@ export const ListadoServicios: React.FC = () => {
             src={heroImageUrl}
             alt={hero.title || "Ilustrísima Maestra Portrait"}
             style={{
-              maxHeight: '480px',
+              maxHeight: 'clamp(260px, 60vw, 480px)',
+              maxWidth: '100%',
               width: 'auto',
               objectFit: 'contain',
               borderRadius: '8px',
@@ -109,7 +106,7 @@ export const ListadoServicios: React.FC = () => {
 
         {/* Far Right Vertical Japanese Text */}
         <div
-          className="vertical-rl"
+          className="vertical-rl im-hide-mobile"
           style={{
             fontSize: '10px',
             letterSpacing: '0.4em',
@@ -128,14 +125,14 @@ export const ListadoServicios: React.FC = () => {
       {/* END: Hero Section */}
 
       {/* BEGIN: Services Carousel Section */}
-      <section style={{ maxWidth: '1360px', margin: '0 auto', padding: '2rem 3rem 4rem 3rem' }}>
+      <section className="im-section-pad" style={{ paddingTop: '1.5rem' }}>
         {/* Section Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
           <div>
             <span style={{ fontSize: '10px', letterSpacing: '0.3em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
               SERVICIOS
             </span>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', letterSpacing: '0.05em', color: '#1a1510', fontWeight: 400 }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.35rem, 5vw, 2rem)', letterSpacing: '0.05em', color: '#1a1510', fontWeight: 400 }}>
               Explora mis áreas de especialización <span style={{ color: '#C5A059', fontSize: '1.2rem' }}>✦</span>
             </h2>
           </div>
@@ -235,17 +232,14 @@ export const ListadoServicios: React.FC = () => {
       {/* END: Services Carousel Section */}
 
       {/* BEGIN: Feature Pillars Footer Section */}
-      <section style={{ maxWidth: '1360px', margin: '0 auto', padding: '0 3rem 4rem 3rem' }}>
+      <section className="im-section-pad">
         <div
+          className="im-resp-pillars im-card-pad"
           style={{
             background: '#ffffff',
             border: '1px solid rgba(197, 160, 89, 0.3)',
             borderRadius: '4px',
             padding: '2rem 3rem',
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr 1.2fr',
-            gap: '2.5rem',
-            alignItems: 'center',
             position: 'relative',
           }}
         >
@@ -263,7 +257,7 @@ export const ListadoServicios: React.FC = () => {
           </div>
 
           {/* Pillar 2 */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', borderLeft: '1px solid rgba(197, 160, 89, 0.25)', paddingLeft: '2rem' }}>
+          <div className="im-resp-pillar-divider" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <Eye size={32} color="#C5A059" style={{ flexShrink: 0 }} />
             <div>
               <h4 style={{ fontFamily: 'var(--font-cinzel)', fontSize: '10px', letterSpacing: '0.25em', color: '#1a1510', textTransform: 'uppercase', marginBottom: '0.35rem', fontWeight: 600 }}>
@@ -276,7 +270,7 @@ export const ListadoServicios: React.FC = () => {
           </div>
 
           {/* Pillar 3 */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', borderLeft: '1px solid rgba(197, 160, 89, 0.25)', paddingLeft: '2rem' }}>
+          <div className="im-resp-pillar-divider" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <Sparkles size={32} color="#C5A059" style={{ flexShrink: 0 }} />
             <div>
               <h4 style={{ fontFamily: 'var(--font-cinzel)', fontSize: '10px', letterSpacing: '0.25em', color: '#1a1510', textTransform: 'uppercase', marginBottom: '0.35rem', fontWeight: 600 }}>

@@ -90,11 +90,11 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
       inset: 0,
       backgroundColor: 'rgba(0,0,0,0.85)',
       backdropFilter: 'blur(6px)',
-      zIndex: 9999,
+      zIndex: 10050,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '2rem'
+      padding: '1rem'
     }}>
       <div style={{
         backgroundColor: '#12100E',
@@ -102,10 +102,11 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
         borderRadius: '12px',
         width: '100%',
         maxWidth: '850px',
-        maxHeight: '88vh',
+        maxHeight: '92dvh',
         display: 'flex',
         flexDirection: 'column',
-        boxShadow: '0 20px 50px rgba(0,0,0,0.9)'
+        boxShadow: '0 20px 50px rgba(0,0,0,0.9)',
+        overflow: 'hidden'
       }}>
         {/* Modal Header */}
         <div style={{
@@ -127,11 +128,11 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
         </div>
 
         {/* Tabs selector */}
-        <div style={{ display: 'flex', borderBottom: '1px solid rgba(197,160,89,0.2)', padding: '0 1.5rem', gap: '1rem' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', borderBottom: '1px solid rgba(197,160,89,0.2)', padding: '0 1rem', gap: '0.5rem' }}>
           <button
             onClick={() => setActiveTab('library')}
             style={{
-              padding: '0.85rem 1.25rem',
+              padding: '0.75rem 0.9rem',
               background: 'none',
               border: 'none',
               borderBottom: activeTab === 'library' ? '2px solid #C5A059' : '2px solid transparent',
@@ -141,17 +142,17 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               gap: '0.4rem',
-              fontSize: '0.85rem'
+              fontSize: '0.82rem'
             }}
           >
             <ImageIcon size={16} />
-            <span>Seleccionar de la Biblioteca ({mediaItems.length})</span>
+            <span>Biblioteca ({mediaItems.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('upload')}
             style={{
-              padding: '0.85rem 1.25rem',
+              padding: '0.75rem 0.9rem',
               background: 'none',
               border: 'none',
               borderBottom: activeTab === 'upload' ? '2px solid #C5A059' : '2px solid transparent',
@@ -161,11 +162,11 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               gap: '0.4rem',
-              fontSize: '0.85rem'
+              fontSize: '0.82rem'
             }}
           >
             <Upload size={16} />
-            <span>Subir Archivo Nuevo desde Dispositivo</span>
+            <span>Subir Archivo</span>
           </button>
         </div>
 
@@ -243,11 +244,13 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
         {/* Footer for multiple selection confirmation */}
         {multiple && activeTab === 'library' && (
           <div style={{
-            padding: '1rem 1.5rem',
+            padding: '0.9rem 1rem',
             borderTop: '1px solid rgba(197,160,89,0.2)',
             display: 'flex',
+            flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
+            gap: '0.75rem',
             background: 'rgba(0,0,0,0.4)'
           }}>
             <span style={{ fontSize: '0.85rem', color: '#F3D89D' }}>

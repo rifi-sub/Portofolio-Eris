@@ -44,7 +44,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onUploadSuccess, m
       <input
         type="file"
         multiple={multiple}
-        accept="image/*"
+        accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,image/avif,.jpg,.jpeg,.png,.webp,.gif,.svg,.avif,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v"
         onChange={handleFileChange}
         disabled={isUploading}
         style={{
@@ -64,10 +64,10 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onUploadSuccess, m
           <Upload size={28} color="#C5A059" />
         )}
         <div style={{ fontSize: '0.9rem', color: '#F3D89D', fontWeight: 600 }}>
-          {isUploading ? 'Subiendo imagen...' : 'Arrastra o haz clic para subir imágenes'}
+          {isUploading ? 'Subiendo archivos...' : 'Arrastra o haz clic para subir imágenes o vídeos'}
         </div>
         <div style={{ fontSize: '0.75rem', color: '#A3998D' }}>
-          Formatos soportados: PNG, JPG, WEBP, GIF, SVG (Máx. 20MB)
+          Formatos admitidos: JPG, PNG, WEBP, GIF, SVG, AVIF, MP4, WEBM, MOV
         </div>
       </div>
 

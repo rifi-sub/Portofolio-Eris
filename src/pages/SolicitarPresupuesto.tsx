@@ -22,9 +22,9 @@ export const SolicitarPresupuesto: React.FC = () => {
     <div className="page-container">
       <div className="section-wrapper" style={{ maxWidth: '960px' }}>
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 5vw, 3.5rem)' }}>
           <span className="section-subtitle">ENCARGOS & COLABORACIONES</span>
-          <h1 className="page-title" style={{ fontSize: '3.25rem' }}>
+          <h1 className="page-title">
             SOLICITAR PRESUPUESTO <span style={{ color: '#C5A059' }}>✦</span>
           </h1>
 
@@ -38,7 +38,7 @@ export const SolicitarPresupuesto: React.FC = () => {
         </div>
 
         {enviado ? (
-          <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.5)', padding: '3.5rem', textAlign: 'center', borderRadius: '8px' }}>
+          <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.5)', padding: '3.5rem', textAlign: 'center', borderRadius: '8px' }}>
             <div style={{ width: '54px', height: '54px', borderRadius: '50%', background: 'rgba(197, 160, 89, 0.15)', color: '#C5A059', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem auto' }}>
               <CheckCircle2 size={28} />
             </div>
@@ -71,14 +71,14 @@ export const SolicitarPresupuesto: React.FC = () => {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3rem', borderRadius: '8px' }}>
+          <form onSubmit={handleSubmit} className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3rem', borderRadius: '8px' }}>
             {/* Step 1: Select Service */}
             <div style={{ marginBottom: '2.5rem' }}>
               <label style={{ fontFamily: 'var(--font-cinzel)', fontSize: '11px', letterSpacing: '0.2em', color: '#C5A059', textTransform: 'uppercase', display: 'block', marginBottom: '1rem', fontWeight: 600 }}>
                 1. SELECCIONA EL ÁREA DE SERVICIO
               </label>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem' }}>
                 {mockServices.map((srv: Service) => (
                   <div
                     key={srv.id}
@@ -107,7 +107,7 @@ export const SolicitarPresupuesto: React.FC = () => {
                 2. DATOS DE CONTACTO & DETALLES DEL PROYECTO
               </label>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+              <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
                 <div>
                   <span style={{ fontSize: '10px', letterSpacing: '0.15em', color: '#5c5247', textTransform: 'uppercase', display: 'block', marginBottom: '0.4rem', fontWeight: 600 }}>Nombre Completo *</span>
                   <input

@@ -21,7 +21,7 @@ export const Contrato: React.FC = () => {
         </div>
 
         {/* Content Box */}
-        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3rem', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+        <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3rem', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
           {/* Section 1 */}
           <div>
             <span className="badge-gold" style={{ marginBottom: '0.75rem' }}>CLÁUSULA 01</span>

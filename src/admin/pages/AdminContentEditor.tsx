@@ -211,7 +211,7 @@ export const AdminContentEditor: React.FC = () => {
   return (
     <div style={{ maxWidth: '1000px' }}>
       <div style={{ marginBottom: '2rem' }}>
-        <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: '2rem' }}>
+        <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: 'clamp(1.35rem, 4vw, 2rem)' }}>
           Gestión de Subapartados & Textos
         </h1>
         <p style={{ color: '#A3998D', margin: '0.5rem 0 0', fontSize: '0.95rem' }}>
@@ -253,7 +253,7 @@ export const AdminContentEditor: React.FC = () => {
       </div>
 
       {/* Editor Form Container */}
-      <div style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '10px', padding: '2rem' }}>
+      <div className="im-card-pad" style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '10px', padding: '2rem' }}>
         {loading ? (
           <div style={{ padding: '3rem', textAlign: 'center', color: '#A3998D' }}>Cargando datos de la sección...</div>
         ) : (
@@ -287,7 +287,7 @@ export const AdminContentEditor: React.FC = () => {
                 </div>
 
                 {/* Dual Column Grid: Left (Portfolio) and Right (Tienda) */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '1.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1.75rem' }}>
 
                   {/* LEFT: PORTFOLIO COVER CARD */}
                   <div
@@ -433,7 +433,7 @@ export const AdminContentEditor: React.FC = () => {
                       <span style={{ fontSize: '0.75rem', color: '#C5A059', fontWeight: 600, textTransform: 'uppercase' }}>
                         Textos de Entrada Portfolio
                       </span>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                      <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                         <div>
                           <label style={{ display: 'block', color: '#A3998D', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Etiqueta Superior</label>
                           <input
@@ -610,7 +610,7 @@ export const AdminContentEditor: React.FC = () => {
                       <span style={{ fontSize: '0.75rem', color: '#C5A059', fontWeight: 600, textTransform: 'uppercase' }}>
                         Textos de Entrada Tienda
                       </span>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                      <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                         <div>
                           <label style={{ display: 'block', color: '#A3998D', fontSize: '0.75rem', marginBottom: '0.2rem' }}>Etiqueta Superior</label>
                           <input
@@ -648,7 +648,7 @@ export const AdminContentEditor: React.FC = () => {
                   <span style={{ color: '#F3D89D', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '0.05em' }}>
                     ✦ ELEMENTOS DE IDENTIDAD (CENTRO Y PIE)
                   </span>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+                  <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
                     <div>
                       <label style={{ display: 'block', color: '#C5A059', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.3rem', textTransform: 'uppercase' }}>
                         Nombre Central del Estudio
@@ -752,14 +752,15 @@ export const AdminContentEditor: React.FC = () => {
                   <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem', textTransform: 'uppercase' }}>
                     IMAGEN DESTACADA / BANNER DE SECCIÓN
                   </label>
-                  <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
                     <input
                       type="text"
                       value={images[0] || ''}
                       onChange={(e) => setImages([e.target.value])}
                       placeholder="/portfolio-hero.png o URL de la biblioteca"
                       style={{
-                        flex: 1,
+                        flex: '1 1 200px',
+                        minWidth: 0,
                         padding: '0.75rem',
                         backgroundColor: '#090807',
                         border: '1px solid rgba(197,160,89,0.3)',
@@ -808,7 +809,7 @@ export const AdminContentEditor: React.FC = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(197,160,89,0.25)' }}>
                     {/* 1. Formación */}
                     <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                         <h3 style={{ margin: 0, color: '#C5A059', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '0.1em' }}>FORMACIÓN ACADÉMICA</h3>
                         <button
                           type="button"
@@ -820,7 +821,7 @@ export const AdminContentEditor: React.FC = () => {
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                         {formacion.map((item, idx) => (
-                          <div key={idx} style={{ display: 'grid', gridTemplateColumns: '80px 1fr 1fr 40px', gap: '0.5rem', alignItems: 'center', backgroundColor: '#090807', padding: '0.6rem', borderRadius: '6px', border: '1px solid rgba(197,160,89,0.2)' }}>
+                          <div key={idx} className="im-resp-editor-row-4" style={{ display: 'grid', gridTemplateColumns: '80px 1fr 1fr 40px', gap: '0.5rem', alignItems: 'center', backgroundColor: '#090807', padding: '0.6rem', borderRadius: '6px', border: '1px solid rgba(197,160,89,0.2)' }}>
                             <input placeholder="Año" value={item.ano} onChange={(e) => { const next = [...formacion]; next[idx].ano = e.target.value; setFormacion(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
                             <input placeholder="Título / Grado" value={item.titulo} onChange={(e) => { const next = [...formacion]; next[idx].titulo = e.target.value; setFormacion(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
                             <input placeholder="Universidad / Centro" value={item.centro} onChange={(e) => { const next = [...formacion]; next[idx].centro = e.target.value; setFormacion(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
@@ -834,7 +835,7 @@ export const AdminContentEditor: React.FC = () => {
 
                     {/* 2. Softwares */}
                     <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                         <h3 style={{ margin: 0, color: '#C5A059', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '0.1em' }}>SOFTWARES QUE UTILIZO</h3>
                         <button
                           type="button"
@@ -846,7 +847,7 @@ export const AdminContentEditor: React.FC = () => {
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                         {softwares.map((sw, idx) => (
-                          <div key={idx} style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 40px', gap: '0.5rem', alignItems: 'center', backgroundColor: '#090807', padding: '0.6rem', borderRadius: '6px', border: '1px solid rgba(197,160,89,0.2)' }}>
+                          <div key={idx} className="im-resp-editor-row-4" style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 40px', gap: '0.5rem', alignItems: 'center', backgroundColor: '#090807', padding: '0.6rem', borderRadius: '6px', border: '1px solid rgba(197,160,89,0.2)' }}>
                             <input placeholder="Código (ej: Ps)" value={sw.code} onChange={(e) => { const next = [...softwares]; next[idx].code = e.target.value; setSoftwares(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
                             <input placeholder="Nombre Software" value={sw.name} onChange={(e) => { const next = [...softwares]; next[idx].name = e.target.value; setSoftwares(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
                             <input placeholder="Categoría (ej: Pintura)" value={sw.category} onChange={(e) => { const next = [...softwares]; next[idx].category = e.target.value; setSoftwares(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
@@ -860,7 +861,7 @@ export const AdminContentEditor: React.FC = () => {
 
                     {/* 3. Experiencia Profesional */}
                     <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                         <h3 style={{ margin: 0, color: '#C5A059', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '0.1em' }}>EXPERIENCIA PROFESIONAL</h3>
                         <button
                           type="button"
@@ -872,7 +873,7 @@ export const AdminContentEditor: React.FC = () => {
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                         {experiencia.map((exp, idx) => (
-                          <div key={idx} style={{ display: 'grid', gridTemplateColumns: '140px 1fr 1.5fr 40px', gap: '0.5rem', alignItems: 'center', backgroundColor: '#090807', padding: '0.6rem', borderRadius: '6px', border: '1px solid rgba(197,160,89,0.2)' }}>
+                          <div key={idx} className="im-resp-editor-row-exp" style={{ display: 'grid', gridTemplateColumns: '140px 1fr 1.5fr 40px', gap: '0.5rem', alignItems: 'center', backgroundColor: '#090807', padding: '0.6rem', borderRadius: '6px', border: '1px solid rgba(197,160,89,0.2)' }}>
                             <input placeholder="Periodo" value={exp.periodo} onChange={(e) => { const next = [...experiencia]; next[idx].periodo = e.target.value; setExperiencia(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
                             <input placeholder="Puesto / Cargo" value={exp.puesto} onChange={(e) => { const next = [...experiencia]; next[idx].puesto = e.target.value; setExperiencia(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />
                             <input placeholder="Descripción corta" value={exp.descripcion} onChange={(e) => { const next = [...experiencia]; next[idx].descripcion = e.target.value; setExperiencia(next); }} style={{ padding: '0.4rem', backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.2)', color: '#fff', borderRadius: '4px', fontSize: '0.8rem' }} />

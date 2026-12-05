@@ -39,9 +39,9 @@ export const Contacto: React.FC = () => {
         </div>
 
         {/* Main Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '3.5rem', alignItems: 'start' }}>
+        <div className="im-resp-2col-bio" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '3.5rem', alignItems: 'start' }}>
           {/* Info Side */}
-          <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
+          <div className="im-card-pad" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: '#1a1510', marginBottom: '1.5rem' }}>
               Informaciones del Estudio <span style={{ color: '#C5A059' }}>✦</span>
             </h3>
@@ -49,9 +49,9 @@ export const Contacto: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
               <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
                 <Mail size={20} color="#C5A059" style={{ flexShrink: 0, marginTop: '2px' }} />
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <span style={{ fontSize: '9px', letterSpacing: '0.2em', color: '#8c8073', textTransform: 'uppercase', display: 'block', marginBottom: '0.25rem' }}>EMAIL DE CONTACTO</span>
-                  <a href="mailto:contacto@ilustrisimamaestra.com" style={{ fontSize: '13px', color: '#1a1510', fontWeight: 600 }}>
+                  <a href="mailto:contacto@ilustrisimamaestra.com" style={{ fontSize: '13px', color: '#1a1510', fontWeight: 600, wordBreak: 'break-word' }}>
                     contacto@ilustrisimamaestra.com
                   </a>
                 </div>
@@ -83,7 +83,7 @@ export const Contacto: React.FC = () => {
 
           {/* Form Side */}
           {enviado ? (
-            <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.5)', padding: '3.5rem', textAlign: 'center' }}>
+            <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.5)', padding: '3.5rem', textAlign: 'center' }}>
               <CheckCircle2 size={36} color="#C5A059" style={{ margin: '0 auto 1rem auto' }} />
               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#1a1510', marginBottom: '1rem' }}>
                 ¡Mensaje Enviado con Éxito! <span style={{ color: '#C5A059' }}>✦</span>
@@ -96,7 +96,7 @@ export const Contacto: React.FC = () => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
+            <form onSubmit={handleSubmit} className="im-card-pad" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: '#1a1510', marginBottom: '1.5rem' }}>
                 Formulario de Consulta <span style={{ color: '#C5A059' }}>✦</span>
               </h3>
@@ -107,7 +107,7 @@ export const Contacto: React.FC = () => {
                   type="text"
                   required
                   placeholder="Tu nombre completo"
-                  style={{ width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(197, 160, 89, 0.35)', fontSize: '11px', background: '#faf8f5', outline: 'none' }}
+                  style={{ width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(197, 160, 89, 0.35)', fontSize: '11px', background: '#faf8f5', outline: 'none', boxSizing: 'border-box' }}
                 />
               </div>
 
@@ -117,7 +117,7 @@ export const Contacto: React.FC = () => {
                   type="email"
                   required
                   placeholder="tuemail@ejemplo.com"
-                  style={{ width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(197, 160, 89, 0.35)', fontSize: '11px', background: '#faf8f5', outline: 'none' }}
+                  style={{ width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(197, 160, 89, 0.35)', fontSize: '11px', background: '#faf8f5', outline: 'none', boxSizing: 'border-box' }}
                 />
               </div>
 
@@ -127,7 +127,7 @@ export const Contacto: React.FC = () => {
                   required
                   rows={5}
                   placeholder="Escribe aquí tu consulta o propuesta..."
-                  style={{ width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(197, 160, 89, 0.35)', fontSize: '11px', background: '#faf8f5', outline: 'none', resize: 'vertical' }}
+                  style={{ width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(197, 160, 89, 0.35)', fontSize: '11px', background: '#faf8f5', outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
                 />
               </div>
 

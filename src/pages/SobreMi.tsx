@@ -75,10 +75,10 @@ export const SobreMi: React.FC = () => {
     <div className="page-container">
       <div className="section-wrapper">
         {/* Main Hero & Bio */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '4rem', alignItems: 'center', marginBottom: '5rem' }}>
+        <div className="im-resp-2col-bio" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '4rem', alignItems: 'center', marginBottom: 'clamp(2.5rem, 6vw, 5rem)' }}>
           {/* Retrato del Autor */}
-          <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '1.5rem', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
-            <div style={{ width: '100%', height: '520px', overflow: 'hidden', background: '#f5f2eb' }}>
+          <div className="im-card-pad" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '1.5rem', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
+            <div style={{ width: '100%', height: 'clamp(280px, 65vw, 520px)', overflow: 'hidden', background: '#f5f2eb' }}>
               <img
                 src={imgUrl}
                 alt="Ilustrísima Maestra Portrait"
@@ -88,9 +88,9 @@ export const SobreMi: React.FC = () => {
           </div>
 
           {/* Texto Biográfico */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span className="section-subtitle">{sectionData.subtitle || 'SOBRE MÍ'}</span>
-            <h1 className="page-title" style={{ fontSize: '2.5rem', lineHeight: 1.2, marginBottom: '1.5rem' }}>
+            <h1 className="page-title" style={{ fontSize: 'clamp(1.65rem, 6vw, 2.5rem)', lineHeight: 1.2, marginBottom: '1.5rem' }}>
               ILUSTRAR ES CONTAR LO INVISIBLE <span style={{ color: '#C5A059' }}>✦</span>
             </h1>
 
@@ -106,7 +106,7 @@ export const SobreMi: React.FC = () => {
               Ilustrísima Maestra
             </p>
 
-            <div style={{ display: 'flex', gap: '1.25rem' }}>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               <Link to="/portfolio" className="btn-gold-primary">
                 <span>EXPLORAR OBRAS</span>
               </Link>
@@ -118,7 +118,7 @@ export const SobreMi: React.FC = () => {
         </div>
 
         {/* 3 Column Grid: Formación / Softwares / Experiencia */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2.5rem', marginBottom: '5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 'clamp(1.25rem, 3vw, 2.5rem)', marginBottom: 'clamp(2.5rem, 6vw, 5rem)' }}>
           {/* Formación */}
           <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.25)', padding: '2rem' }}>
             <h3 style={{ fontFamily: 'var(--font-cinzel)', fontSize: '12px', letterSpacing: '0.2em', color: '#C5A059', textTransform: 'uppercase', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -174,10 +174,10 @@ export const SobreMi: React.FC = () => {
         </div>
 
         {/* Sección: EVOLUCIÓN ARTÍSTICA (Punto 5 del briefing) */}
-        <div style={{ marginBottom: '5rem', background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.3)', padding: '3.5rem 2.5rem', borderRadius: '6px' }}>
-          <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 3.5rem auto' }}>
+        <div className="im-card-pad-lg" style={{ marginBottom: 'clamp(2.5rem, 6vw, 5rem)', background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.3)', padding: '3.5rem 2.5rem', borderRadius: '6px' }}>
+          <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 2.5rem auto' }}>
             <span className="section-subtitle">TRAYECTORIA & HISTORIA</span>
-            <h2 className="section-title" style={{ fontSize: '2.25rem', marginBottom: '0.75rem' }}>
+            <h2 className="section-title" style={{ marginBottom: '0.75rem' }}>
               EVOLUCIÓN ARTÍSTICA <span style={{ color: '#C5A059' }}>✦</span>
             </h2>
             <div className="star-ornament" style={{ justifyContent: 'center', margin: '0.5rem 0 1rem 0' }}>
@@ -189,7 +189,7 @@ export const SobreMi: React.FC = () => {
           </div>
 
           {/* Timeline Vertical con Hitos */}
-          <div style={{ position: 'relative', maxWidth: '900px', margin: '0 auto', paddingLeft: '1.5rem', borderLeft: '2px solid rgba(197, 160, 89, 0.3)' }}>
+          <div style={{ position: 'relative', maxWidth: '900px', margin: '0 auto', paddingLeft: '1.25rem', borderLeft: '2px solid rgba(197, 160, 89, 0.3)' }}>
             {[
               {
                 fase: '01 · INFANCIA & PRIMEROS DIBUJOS',
@@ -234,12 +234,12 @@ export const SobreMi: React.FC = () => {
                 img: '/portfolio-hero.png'
               }
             ].map((step, idx) => (
-              <div key={idx} style={{ position: 'relative', marginBottom: idx < 5 ? '3rem' : 0, paddingLeft: '1.75rem' }}>
+              <div key={idx} style={{ position: 'relative', marginBottom: idx < 5 ? '2.5rem' : 0, paddingLeft: '0.75rem' }}>
                 {/* Timeline Dot Indicator */}
                 <div
                   style={{
                     position: 'absolute',
-                    left: '-2.15rem',
+                    left: 'calc(-1.25rem - 10px)',
                     top: '0.2rem',
                     width: '18px',
                     height: '18px',
@@ -256,9 +256,9 @@ export const SobreMi: React.FC = () => {
                   ✦
                 </div>
 
-                <div style={{ background: '#faf8f5', border: '1px solid rgba(197, 160, 89, 0.25)', padding: '1.5rem', borderRadius: '4px', display: 'grid', gridTemplateColumns: '1fr 140px', gap: '1.5rem', alignItems: 'center' }}>
+                <div className="im-resp-timeline-row im-card-pad" style={{ background: '#faf8f5', border: '1px solid rgba(197, 160, 89, 0.25)', padding: '1.5rem', borderRadius: '4px', display: 'grid', gridTemplateColumns: '1fr 140px', gap: '1.5rem', alignItems: 'center' }}>
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.35rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 0.75rem', marginBottom: '0.35rem' }}>
                       <span style={{ fontSize: '9px', letterSpacing: '0.2em', color: '#C5A059', fontWeight: 700, textTransform: 'uppercase' }}>
                         {step.fase}
                       </span>
@@ -282,8 +282,8 @@ export const SobreMi: React.FC = () => {
         </div>
 
         {/* Obras Destacadas Strip */}
-        <div style={{ marginBottom: '5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '2rem' }}>
+        <div style={{ marginBottom: 'clamp(2.5rem, 6vw, 5rem)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
             <div>
               <span className="section-subtitle">GALERÍA</span>
               <h2 className="section-title" style={{ margin: 0 }}>OBRAS DESTACADAS <span style={{ color: '#C5A059' }}>✦</span></h2>
@@ -293,7 +293,7 @@ export const SobreMi: React.FC = () => {
             </Link>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1.5rem' }}>
             {['/portfolio-hero.png', '/srv-environment.png', '/srv-editorial.png', '/srv-concept.png'].map((img, i) => (
               <div key={i} style={{ height: '260px', overflow: 'hidden', background: '#f5f2eb', border: '1px solid rgba(197,160,89,0.3)' }}>
                 <img src={getMediaUrl(img)} alt={`Obra ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -303,13 +303,13 @@ export const SobreMi: React.FC = () => {
         </div>
 
         {/* Colaboraciones / Marcas */}
-        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.3)', padding: '3rem 2rem', textAlign: 'center', marginBottom: '5rem' }}>
+        <div className="im-card-pad" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.3)', padding: '3rem 2rem', textAlign: 'center', marginBottom: 'clamp(2.5rem, 6vw, 5rem)' }}>
           <span className="section-subtitle">CONFIANZA & EDITORIALES</span>
-          <h3 className="section-title" style={{ marginBottom: '2.5rem' }}>
+          <h3 className="section-title" style={{ marginBottom: '2rem' }}>
             COLABORACIONES <span style={{ color: '#C5A059' }}>✦</span>
           </h3>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '3rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 'clamp(0.75rem, 2.5vw, 3rem)' }}>
             {colaboraciones.map((colab, idx) => (
               <div key={idx} style={{ padding: '0.85rem 1.75rem', border: '1px solid rgba(197,160,89,0.2)', backgroundColor: '#faf8f5' }}>
                 <span style={{ fontFamily: 'var(--font-cinzel)', fontSize: '13px', fontWeight: 700, letterSpacing: '0.15em', color: '#1a1510' }}>
@@ -335,9 +335,9 @@ export const SobreMi: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '3rem', alignItems: 'start' }}>
+          <div className="im-resp-2col-bio" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '3rem', alignItems: 'start' }}>
             {/* Info Side */}
-            <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
+            <div className="im-card-pad" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: '#1a1510', marginBottom: '1.5rem' }}>
                 Información del Estudio <span style={{ color: '#C5A059' }}>✦</span>
               </h3>
@@ -345,9 +345,9 @@ export const SobreMi: React.FC = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
                   <Mail size={20} color="#C5A059" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <span style={{ fontSize: '9px', letterSpacing: '0.2em', color: '#8c8073', textTransform: 'uppercase', display: 'block', marginBottom: '0.25rem' }}>EMAIL DIRECTO</span>
-                    <a href="mailto:contacto@ilustrisimamaestra.com" style={{ fontSize: '13px', color: '#1a1510', fontWeight: 600, textDecoration: 'none' }}>
+                    <a href="mailto:contacto@ilustrisimamaestra.com" style={{ fontSize: '13px', color: '#1a1510', fontWeight: 600, textDecoration: 'none', wordBreak: 'break-word' }}>
                       contacto@ilustrisimamaestra.com
                     </a>
                   </div>
@@ -379,7 +379,7 @@ export const SobreMi: React.FC = () => {
 
             {/* Form Side */}
             {contactoEnviado ? (
-              <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.5)', padding: '3.5rem', textAlign: 'center' }}>
+              <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.5)', padding: '3.5rem', textAlign: 'center' }}>
                 <CheckCircle2 size={36} color="#C5A059" style={{ margin: '0 auto 1rem auto' }} />
                 <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: '#1a1510', marginBottom: '1rem' }}>
                   ¡Mensaje Enviado con Éxito! <span style={{ color: '#C5A059' }}>✦</span>
@@ -392,7 +392,7 @@ export const SobreMi: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={(e) => { e.preventDefault(); setContactoEnviado(true); }} style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
+              <form onSubmit={(e) => { e.preventDefault(); setContactoEnviado(true); }} className="im-card-pad" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '2.5rem' }}>
                 <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: '#1a1510', marginBottom: '1.5rem' }}>
                   Formulario de Mensaje Directo <span style={{ color: '#C5A059' }}>✦</span>
                 </h3>

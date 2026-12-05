@@ -54,7 +54,7 @@ export const ProcesoDeTrabajo: React.FC = () => {
         </div>
 
         {/* Steps Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.5rem', marginBottom: '4rem' }}>
           {pasos.map((paso) => {
             const Icono = paso.icono;
             return (
@@ -84,7 +84,7 @@ export const ProcesoDeTrabajo: React.FC = () => {
         </div>
 
         {/* Bottom Callout */}
-        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3rem', textAlign: 'center' }}>
+        <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3rem', textAlign: 'center' }}>
           <h3 className="section-title" style={{ fontSize: '2rem' }}>
             ¿Listo para iniciar tu encargo? <span style={{ color: '#C5A059' }}>✦</span>
           </h3>

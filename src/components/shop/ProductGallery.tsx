@@ -18,11 +18,11 @@ export const ProductGallery: React.FC<{ title: string; coverImage: string; media
     .map((m) => ({ url: m.url, altText: m.altText || title }));
 
   return (
-    <div style={{ background: '#fff', border: '1px solid rgba(197,160,89,.35)', padding: '1.25rem' }}>
+    <div style={{ background: '#fff', border: '1px solid rgba(197,160,89,.35)', padding: 'clamp(0.75rem, 3vw, 1.25rem)' }}>
       <div
         style={{
           position: 'relative',
-          height: '460px',
+          height: 'clamp(260px, 58vw, 460px)',
           background: '#f5f2eb',
           overflow: 'hidden',
           display: 'flex',
@@ -89,7 +89,7 @@ export const ProductGallery: React.FC<{ title: string; coverImage: string; media
               style={{
                 position: 'absolute',
                 top: '50%',
-                left: '1rem',
+                left: '0.5rem',
                 transform: 'translateY(-50%)',
                 border: 0,
                 borderRadius: '50%',
@@ -113,7 +113,7 @@ export const ProductGallery: React.FC<{ title: string; coverImage: string; media
               style={{
                 position: 'absolute',
                 top: '50%',
-                right: '1rem',
+                right: '0.5rem',
                 transform: 'translateY(-50%)',
                 border: 0,
                 borderRadius: '50%',

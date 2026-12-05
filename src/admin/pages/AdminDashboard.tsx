@@ -41,7 +41,7 @@ export const AdminDashboard: React.FC = () => {
   return (
     <div>
       <div style={{ marginBottom: '2.5rem' }}>
-        <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: '2rem' }}>
+        <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: 'clamp(1.35rem, 4vw, 2rem)' }}>
           Resumen General
         </h1>
         <p style={{ color: '#A3998D', margin: '0.5rem 0 0', fontSize: '0.95rem' }}>
@@ -50,7 +50,7 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       {/* Cards Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '3rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1.25rem', marginBottom: '3rem' }}>
         {cards.map((card) => {
           const Icon = card.icon;
           return (

@@ -80,9 +80,9 @@ export const TiendaHome: React.FC = () => {
         )}
 
         {/* Header de la Tienda */}
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 5vw, 3.5rem)' }}>
            <span className="section-subtitle">{hero.subtitle || 'OBRAS DE AUTOR & EDICIONES LIMITADAS'}</span>
-           <h1 className="page-title" style={{ fontSize: '3.25rem' }}>
+           <h1 className="page-title">
              {hero.title || 'TIENDA DE ARTE DE AUTOR'} <span style={{ color: '#C5A059' }}>✦</span>
            </h1>
            <p style={{ maxWidth: '620px', margin: '1rem auto 0 auto', fontSize: '13px', color: '#5c5247', lineHeight: 1.8 }}>
@@ -91,8 +91,8 @@ export const TiendaHome: React.FC = () => {
         </div>
 
         {/* Buscador & Barra de Filtros */}
-        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '1.75rem', marginBottom: '3.5rem', boxShadow: '0 8px 24px rgba(0,0,0,0.02)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr', gap: '1.25rem', alignItems: 'center' }}>
+        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: 'clamp(1rem, 3vw, 1.75rem)', marginBottom: '3rem', boxShadow: '0 8px 24px rgba(0,0,0,0.02)' }}>
+          <div className="im-resp-3col" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr', gap: '1.25rem', alignItems: 'center' }}>
             {/* Input Buscador */}
             <div style={{ position: 'relative' }}>
               <Search size={16} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#C5A059' }} />
@@ -165,7 +165,7 @@ export const TiendaHome: React.FC = () => {
             <p>No se encontraron productos que coincidan con tu búsqueda.</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2.5rem', marginBottom: '5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 'clamp(1.25rem, 3vw, 2.5rem)', marginBottom: '4rem' }}>
             {productosFiltrados.map((prod, index) => {
               const coverUrl = getMediaUrl(prod.coverImage);
               const isLimited = prod.stock && prod.stock <= 15;
@@ -287,7 +287,7 @@ export const TiendaHome: React.FC = () => {
         />
 
         {/* Sección Informativa: CÓMO HACER UN PEDIDO */}
-        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3.5rem 3rem' }}>
+        <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '3.5rem 3rem' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <span className="section-subtitle">GUÍA PARA EL COMPRADOR</span>
             <h2 className="section-title">
@@ -298,7 +298,7 @@ export const TiendaHome: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: 'clamp(1.25rem, 3vw, 2.5rem)' }}>
             <div style={{ textAlign: 'center' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#faf8f5', border: '1px solid #C5A059', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto', color: '#C5A059' }}>
                 <PackageCheck size={22} />

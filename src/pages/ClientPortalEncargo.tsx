@@ -191,21 +191,21 @@ export const ClientPortalEncargo: React.FC = () => {
   };
 
   return (
-    <div style={{ backgroundColor: '#faf8f5', color: '#2c251e', minHeight: '100vh', padding: '2.5rem 2rem 5rem 2rem', boxSizing: 'border-box' }}>
+    <div style={{ backgroundColor: '#faf8f5', color: '#2c251e', minHeight: '100vh', padding: 'clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem) 4rem clamp(1rem, 3vw, 2rem)', boxSizing: 'border-box' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         
         {/* Header Bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-          <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
+          <div style={{ minWidth: 0 }}>
             <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block' }}>
               ÁREA PRIVADA DEL ENCARGO ✦ ILUSTRÍSIMA MAESTRA
             </span>
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.25rem', color: '#1a1510', margin: '0.25rem 0 0 0', fontWeight: 400 }}>
+            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.4rem, 5vw, 2.25rem)', color: '#1a1510', margin: '0.25rem 0 0 0', fontWeight: 400 }}>
               {project.projectName}
             </h1>
           </div>
 
-          <div style={{ textAlign: 'right' }}>
+          <div style={{ textAlign: 'left' }}>
             <span style={{ fontSize: '10px', color: '#8c8073', display: 'block' }}>Cliente: <strong>{project.clientName}</strong></span>
             <span style={{ fontSize: '9px', letterSpacing: '0.1em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600 }}>
               Ref: {project.id}
@@ -277,20 +277,20 @@ export const ClientPortalEncargo: React.FC = () => {
 
         {/* STAGE 1 & 2: PRESUPUESTO SECTION */}
         {(project.stage === 'SOLICITUD' || project.stage === 'PRESUPUESTO') && project.quote && (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <div className="im-card-pad" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
               <div>
                 <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600 }}>
                   PROPUESTA ECONÓMICA Y TÉCNICA
                 </span>
-                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#1a1510', margin: '0.2rem 0 0 0' }}>
+                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.3rem, 4.5vw, 1.75rem)', color: '#1a1510', margin: '0.2rem 0 0 0' }}>
                   Presupuesto Detallado <span style={{ color: '#C5A059' }}>✦</span>
                 </h2>
               </div>
 
-              <div style={{ textAlign: 'right' }}>
+              <div>
                 <span style={{ fontSize: '9px', color: '#8c8073', textTransform: 'uppercase', display: 'block' }}>IMPORTE TOTAL</span>
-                <span style={{ fontFamily: 'var(--font-cinzel)', fontSize: '1.8rem', color: '#1a1510', fontWeight: 700 }}>
+                <span style={{ fontFamily: 'var(--font-cinzel)', fontSize: 'clamp(1.35rem, 5vw, 1.8rem)', color: '#1a1510', fontWeight: 700 }}>
                   {project.quote.totalPrice}€
                 </span>
               </div>
@@ -303,7 +303,7 @@ export const ClientPortalEncargo: React.FC = () => {
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {project.quote.breakdownItems.map((item, idx) => (
-                  <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#5c5247', borderBottom: idx < project.quote!.breakdownItems.length - 1 ? '1px dashed rgba(197, 160, 89, 0.2)' : 'none', paddingBottom: '0.5rem' }}>
+                  <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', fontSize: '11px', color: '#5c5247', borderBottom: idx < project.quote!.breakdownItems.length - 1 ? '1px dashed rgba(197, 160, 89, 0.2)' : 'none', paddingBottom: '0.5rem' }}>
                     <span>✦ {item.concept}</span>
                     <strong style={{ color: '#1a1510' }}>{item.price}€</strong>
                   </div>
@@ -312,7 +312,7 @@ export const ClientPortalEncargo: React.FC = () => {
             </div>
 
             {/* Terms Summary */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginBottom: '2rem', fontSize: '11px', color: '#5c5247' }}>
+            <div className="im-resp-3col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginBottom: '2rem', fontSize: '11px', color: '#5c5247' }}>
               <div style={{ backgroundColor: '#faf8f5', padding: '0.85rem', borderRadius: '4px', border: '1px solid rgba(197, 160, 89, 0.2)' }}>
                 <span style={{ fontSize: '9px', color: '#C5A059', display: 'block', fontWeight: 600 }}>RESERVA INICIAL</span>
                 <strong>50% ({project.quote.depositAmount}€)</strong> al firmar contrato
@@ -380,15 +380,15 @@ export const ClientPortalEncargo: React.FC = () => {
 
         {/* STAGE 3: CONTRATO SECTION */}
         {project.stage === 'CONTRATO' && (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
+          <div className="im-card-pad" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
               ACUERDO LEGAL DE ENCARGO ARTÍSTICO
             </span>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#1a1510', margin: '0 0 1.5rem 0' }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.3rem, 4.5vw, 1.75rem)', color: '#1a1510', margin: '0 0 1.5rem 0' }}>
               Modelo de Contrato: {project.contractType.toUpperCase()} <span style={{ color: '#C5A059' }}>✦</span>
             </h2>
 
-            <div style={{ backgroundColor: '#faf8f5', border: '1px solid rgba(197, 160, 89, 0.25)', borderRadius: '6px', padding: '1.5rem', maxHeight: '220px', overflowY: 'auto', fontSize: '11px', color: '#5c5247', lineHeight: 1.7, marginBottom: '1.5rem' }}>
+            <div style={{ backgroundColor: '#faf8f5', border: '1px solid rgba(197, 160, 89, 0.25)', borderRadius: '6px', padding: '1.25rem', maxHeight: '220px', overflowY: 'auto', fontSize: '11px', color: '#5c5247', lineHeight: 1.7, marginBottom: '1.5rem' }}>
               <p style={{ margin: '0 0 0.75rem 0', fontWeight: 600, color: '#1a1510' }}>
                 CLÁUSULAS DEL ENCARGO (EDICIÓN {project.contractType.toUpperCase()}):
               </p>
@@ -403,7 +403,7 @@ export const ClientPortalEncargo: React.FC = () => {
               </p>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid rgba(197, 160, 89, 0.25)', paddingTop: '1.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', borderTop: '1px solid rgba(197, 160, 89, 0.25)', paddingTop: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '10px', color: '#8c8073' }}>
                 <ShieldCheck size={18} color="#C5A059" />
                 <span>Firma mediante sello digital criptográfico con sellado de tiempo UTC</span>
@@ -423,11 +423,11 @@ export const ClientPortalEncargo: React.FC = () => {
 
         {/* STAGE 4: RESERVA (50%) SECTION */}
         {project.stage === 'RESERVA' && (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem', textAlign: 'center' }}>
+          <div className="im-card-pad" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem', textAlign: 'center' }}>
             <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
               PASARELA DE PAGO SEGURA
             </span>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#1a1510', marginBottom: '1rem' }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.3rem, 4.5vw, 1.75rem)', color: '#1a1510', marginBottom: '1rem' }}>
               Reserva Inicial del 50% ({project.quote?.depositAmount}€) <span style={{ color: '#C5A059' }}>✦</span>
             </h2>
             <p style={{ fontSize: '12px', color: '#5c5247', maxWidth: '540px', margin: '0 auto 2rem auto', lineHeight: 1.7 }}>
@@ -438,7 +438,7 @@ export const ClientPortalEncargo: React.FC = () => {
               type="button"
               onClick={handlePayDeposit}
               className="btn-gold-primary"
-              style={{ padding: '0.85rem 2.25rem', fontSize: '11px' }}
+              style={{ padding: '0.85rem 1.5rem', fontSize: '11px' }}
             >
               <Sparkles size={16} />
               <span>PAGAR RESERVA (50%) CON STRIPE / TARJETA</span>
@@ -448,13 +448,13 @@ export const ClientPortalEncargo: React.FC = () => {
 
         {/* STAGE 5 & 6: REVISIONES (BOCETO & COLOR) */}
         {(project.stage === 'BOCETO' || project.stage === 'COLOR') && (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <div className="im-card-pad" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
               <div>
                 <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600 }}>
                   {project.stage === 'BOCETO' ? 'FASE 1 DE REVISIÓN' : 'FASE 2 DE REVISIÓN'}
                 </span>
-                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#1a1510', margin: '0.2rem 0 0 0' }}>
+                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.3rem, 4.5vw, 1.75rem)', color: '#1a1510', margin: '0.2rem 0 0 0' }}>
                   {project.stage === 'BOCETO' ? 'Propuesta de Boceto & Composición' : 'Propuesta de Color & Paleta'} <span style={{ color: '#C5A059' }}>✦</span>
                 </h2>
               </div>
@@ -469,12 +469,12 @@ export const ClientPortalEncargo: React.FC = () => {
               <img
                 src={getMediaUrl(project.stage === 'BOCETO' ? project.sketchImage : project.colorImage)}
                 alt="Propuesta de revisión"
-                style={{ maxHeight: '450px', width: 'auto', objectFit: 'contain' }}
+                style={{ maxHeight: '450px', maxWidth: '100%', width: 'auto', objectFit: 'contain' }}
               />
             </div>
 
             {/* Action Buttons */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
               <button
                 type="button"
                 onClick={() => alert('Por favor, indica en WhatsApp o por email los cambios específicos para esta revisión.')}
@@ -497,11 +497,11 @@ export const ClientPortalEncargo: React.FC = () => {
 
         {/* STAGE 7: SECOND PAYMENT (50% REMAINING UNLOCKED AUTOMATICALLY) */}
         {project.stage === 'PAGO_FINAL' && (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem', textAlign: 'center' }}>
+          <div className="im-card-pad" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem', textAlign: 'center' }}>
             <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
               AUTOMATIZACIÓN DE PAGO FINAL
             </span>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#1a1510', marginBottom: '1rem' }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.3rem, 4.5vw, 1.75rem)', color: '#1a1510', marginBottom: '1rem' }}>
               Color Aprobado ✓ · Segundo Pago del 50% ({project.quote?.remainingAmount}€) <span style={{ color: '#C5A059' }}>✦</span>
             </h2>
             <p style={{ fontSize: '12px', color: '#5c5247', maxWidth: '560px', margin: '0 auto 2rem auto', lineHeight: 1.7 }}>
@@ -512,7 +512,7 @@ export const ClientPortalEncargo: React.FC = () => {
               type="button"
               onClick={handlePayFinal}
               className="btn-gold-primary"
-              style={{ padding: '0.85rem 2.25rem', fontSize: '11px' }}
+              style={{ padding: '0.85rem 1.5rem', fontSize: '11px' }}
             >
               <Sparkles size={16} />
               <span>PAGAR SEGUNDO 50% ({project.quote?.remainingAmount}€)</span>
@@ -522,19 +522,19 @@ export const ClientPortalEncargo: React.FC = () => {
 
         {/* STAGE 8: FINAL DELIVERABLE FILES DOWNLOAD */}
         {project.stage === 'ENTREGA' && (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
+          <div className="im-card-pad" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '8px', padding: '2.5rem', marginBottom: '2.5rem' }}>
             <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
               PROYECTO FINALIZADO & ENTREGADO
             </span>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', color: '#1a1510', margin: '0 0 1.5rem 0' }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.3rem, 4.5vw, 1.75rem)', color: '#1a1510', margin: '0 0 1.5rem 0' }}>
               Descarga de Archivos Maestros <span style={{ color: '#C5A059' }}>✦</span>
             </h2>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '1.5rem' }}>
               {project.deliverableFiles?.map((file, idx) => (
-                <div key={idx} style={{ backgroundColor: '#faf8f5', border: '1px solid rgba(197, 160, 89, 0.25)', borderRadius: '6px', padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div>
-                    <strong style={{ fontSize: '12px', color: '#1a1510', display: 'block' }}>{file.name}</strong>
+                <div key={idx} style={{ backgroundColor: '#faf8f5', border: '1px solid rgba(197, 160, 89, 0.25)', borderRadius: '6px', padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <div style={{ minWidth: 0 }}>
+                    <strong style={{ fontSize: '12px', color: '#1a1510', display: 'block', wordBreak: 'break-all' }}>{file.name}</strong>
                     <span style={{ fontSize: '9px', color: '#8c8073' }}>{file.size}</span>
                   </div>
                   <a
@@ -551,15 +551,15 @@ export const ClientPortalEncargo: React.FC = () => {
         )}
 
         {/* HISTORIAL BÁSICO DEL PROYECTO */}
-        <div style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.25)', borderRadius: '8px', padding: '1.75rem 2rem' }}>
+        <div className="im-card-pad" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.25)', borderRadius: '8px', padding: '1.75rem 2rem' }}>
           <span style={{ fontSize: '9px', letterSpacing: '0.25em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '1rem' }}>
             HISTORIAL CRONOLÓGICO DE ACCIONES
           </span>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {project.historyLog.map((log, idx) => (
-              <div key={idx} style={{ fontSize: '11px', color: '#5c5247', display: 'flex', gap: '1rem', borderBottom: idx < project.historyLog.length - 1 ? '1px dashed rgba(197,160,89,0.15)' : 'none', paddingBottom: '0.5rem' }}>
-                <span style={{ color: '#C5A059', fontWeight: 600, minWidth: '120px' }}>{log.date}</span>
+              <div key={idx} style={{ fontSize: '11px', color: '#5c5247', display: 'flex', flexWrap: 'wrap', gap: '0.35rem 1rem', borderBottom: idx < project.historyLog.length - 1 ? '1px dashed rgba(197,160,89,0.15)' : 'none', paddingBottom: '0.5rem' }}>
+                <span style={{ color: '#C5A059', fontWeight: 600, minWidth: '105px' }}>{log.date}</span>
                 <span>✦ {log.action}</span>
               </div>
             ))}

@@ -19,11 +19,11 @@ export const Servicios: React.FC = () => {
   }, []);
 
   return (
-    <div style={{ backgroundColor: '#faf8f5', color: '#2c251e', minHeight: '100vh', padding: '2.5rem 2rem 5rem 2rem', boxSizing: 'border-box' }}>
+    <div style={{ backgroundColor: '#faf8f5', color: '#2c251e', minHeight: '100vh', padding: 'clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem) 4rem clamp(1rem, 3vw, 2rem)', boxSizing: 'border-box' }}>
       <div style={{ maxWidth: '1360px', margin: '0 auto' }}>
 
         {/* Header & Back Button */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.5rem' }}>
           <BackButton />
           <span style={{ fontSize: '10px', letterSpacing: '0.3em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600 }}>
             SERVICIOS Y ENCARGOS ✦ ILUSTRÍSIMA MAESTRA
@@ -39,7 +39,7 @@ export const Servicios: React.FC = () => {
           <h1
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: '3.25rem',
+              fontSize: 'clamp(1.75rem, 7vw, 3.25rem)',
               lineHeight: 1.15,
               letterSpacing: '0.06em',
               color: '#1a1510',
@@ -84,7 +84,7 @@ export const Servicios: React.FC = () => {
         {loading ? (
           <div style={{ textAlign: 'center', padding: '5rem', color: '#8c8073' }}>Cargando servicios...</div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', marginBottom: '5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'clamp(1.25rem, 3vw, 2rem)', marginBottom: 'clamp(2.5rem, 5vw, 5rem)' }}>
             {services.map((srv) => (
               <div
                 key={srv.id}
@@ -92,7 +92,7 @@ export const Servicios: React.FC = () => {
                   background: '#ffffff',
                   border: '1px solid rgba(197, 160, 89, 0.35)',
                   borderRadius: '6px',
-                  padding: '2rem',
+                  padding: 'clamp(1.25rem, 3vw, 2rem)',
                   display: 'flex',
                   flexDirection: 'column',
                   boxShadow: '0 8px 24px rgba(0,0,0,0.03)',
@@ -168,7 +168,7 @@ export const Servicios: React.FC = () => {
                 )}
 
                 {/* Action Buttons */}
-                <div style={{ display: 'flex', gap: '0.75rem', marginTop: 'auto' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: 'auto' }}>
                   <Link
                     to={`/servicios/${srv.slug}`}
                     style={{
@@ -213,7 +213,7 @@ export const Servicios: React.FC = () => {
         )}
 
         {/* Process Banner */}
-        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '6px', padding: '3rem', marginBottom: '5rem', textAlign: 'center' }}>
+        <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.35)', borderRadius: '6px', padding: '3rem', marginBottom: 'clamp(2.5rem, 5vw, 5rem)', textAlign: 'center' }}>
           <span style={{ fontSize: '10px', letterSpacing: '0.3em', color: '#C5A059', textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
             METODOLOGÍA DE TRABAJO
           </span>

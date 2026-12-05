@@ -108,7 +108,7 @@ export const AdminIllustrations: React.FC = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ color: '#F3D89D', margin: 0, fontFamily: 'var(--font-serif, serif)' }}>
+          <h1 style={{ color: '#F3D89D', margin: 0, fontFamily: 'var(--font-serif, serif)', fontSize: 'clamp(1.35rem, 4vw, 2rem)' }}>
             Galería de Ilustraciones
           </h1>
           <p style={{ color: '#A3998D', margin: '0.25rem 0 0 0', fontSize: '0.9rem' }}>
@@ -192,7 +192,7 @@ export const AdminIllustrations: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '1.5rem' }}>
           {filteredIllustrations.map((ill, idx) => (
             <div
               key={ill.id}
@@ -296,7 +296,7 @@ export const AdminIllustrations: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '1.5rem'
+            padding: '1rem'
           }}
         >
           <div
@@ -306,9 +306,9 @@ export const AdminIllustrations: React.FC = () => {
               borderRadius: '10px',
               width: '100%',
               maxWidth: '540px',
-              padding: '2rem',
+              padding: 'clamp(1rem, 3.5vw, 2rem)',
               boxSizing: 'border-box',
-              maxHeight: '90vh',
+              maxHeight: '92dvh',
               overflowY: 'auto'
             }}
           >
@@ -370,14 +370,14 @@ export const AdminIllustrations: React.FC = () => {
                 <label style={{ display: 'block', color: '#C5A059', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.4rem' }}>
                   Imagen de la Obra *
                 </label>
-                <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
                   <input
                     required
                     type="text"
                     placeholder="/gallery/mi-obra.png o URL"
                     value={editingIllustration.imageUrl || ''}
                     onChange={(e) => setEditingIllustration({ ...editingIllustration, imageUrl: e.target.value })}
-                    style={{ flex: 1, padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#ffffff', outline: 'none', boxSizing: 'border-box' }}
+                    style={{ flex: '1 1 200px', minWidth: 0, padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#ffffff', outline: 'none', boxSizing: 'border-box' }}
                   />
                   <button
                     type="button"
@@ -425,7 +425,7 @@ export const AdminIllustrations: React.FC = () => {
                 </label>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginTop: '1rem' }}>
                 <button
                   type="button"
                   onClick={() => setEditingIllustration(null)}

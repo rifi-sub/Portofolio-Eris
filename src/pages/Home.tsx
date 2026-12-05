@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Globe, Share2, ChevronDown } from 'lucide-react';
+import { User, Mail, Globe, Share2, ChevronDown, Menu, X } from 'lucide-react';
 import { portfolioApi, getMediaUrl } from '../services/portfolioApi';
 
 export const Home: React.FC = () => {
@@ -20,6 +20,7 @@ export const Home: React.FC = () => {
 
   // Interactive focus state between the two entrance sides
   const [hoveredSide, setHoveredSide] = useState<'none' | 'portfolio' | 'store'>('none');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -68,17 +69,8 @@ export const Home: React.FC = () => {
   }, []);
 
   return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: '100vh',
-        backgroundColor: '#0a0908',
-        overflow: 'hidden',
-        userSelect: 'none'
-      }}
-    >
-      <div style={{ position: 'relative', width: '100%', height: '100vh', overflow: 'hidden' }}>
+    <div className="im-home-shell">
+      <div className="im-home-inner">
 
         {/* Top subtle vignette */}
         <div
@@ -95,21 +87,7 @@ export const Home: React.FC = () => {
         />
 
         {/* Navigation */}
-        <nav
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            zIndex: 100,
-            padding: '1.75rem 2.5rem',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            pointerEvents: 'none',
-            boxSizing: 'border-box'
-          }}
-        >
+        <nav className="im-home-nav">
           <div style={{ pointerEvents: 'auto' }}>
             <Link to="/">
               <div
@@ -144,16 +122,7 @@ export const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              top: '1.75rem',
-              textAlign: 'center',
-              pointerEvents: 'auto'
-            }}
-          >
+          <div className="im-home-nav-center">
             <h1
               style={{
                 fontFamily: 'var(--font-cinzel)',
@@ -171,22 +140,8 @@ export const Home: React.FC = () => {
             <div style={{ fontSize: '9px', color: '#C5A059', marginTop: '3px' }}>✦</div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem', pointerEvents: 'auto' }}>
-            <ul
-              style={{
-                display: 'flex',
-                gap: '2rem',
-                listStyle: 'none',
-                fontSize: '10px',
-                letterSpacing: '0.25em',
-                textTransform: 'uppercase',
-                color: '#ffffff',
-                margin: 0,
-                padding: 0,
-                fontWeight: 600,
-                textShadow: '0 1px 6px rgba(0,0,0,0.9)'
-              }}
-            >
+          <div className="im-home-nav-links-wrap">
+            <ul className="im-home-nav-list">
               <li><Link to="/proyectos">Proyectos</Link></li>
               <li><Link to="/portfolio">Galería</Link></li>
               <li><Link to="/servicios">Servicios</Link></li>
@@ -212,16 +167,70 @@ export const Home: React.FC = () => {
             >
               <User size={15} />
             </Link>
+            <button
+              type="button"
+              className="im-home-mobile-menu-btn"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
           </div>
         </nav>
 
+        {/* Mobile Nav Drawer on Home */}
+        {mobileMenuOpen && (
+          <div
+            style={{
+              backgroundColor: 'rgba(12, 10, 8, 0.96)',
+              borderBottom: '1px solid rgba(197, 160, 89, 0.35)',
+              padding: '1rem 1.25rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.75rem',
+              zIndex: 99,
+              position: 'relative'
+            }}
+          >
+            {[
+              { label: 'Proyectos', to: '/proyectos' },
+              { label: 'Galería', to: '/portfolio' },
+              { label: 'Servicios', to: '/servicios' },
+              { label: 'Tienda', to: '/tienda' },
+              { label: 'Sobre Mí', to: '/sobre-mi' },
+              { label: 'Contacto', to: '/contacto' }
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileMenuOpen(false)}
+                style={{
+                  color: '#F3D89D',
+                  fontFamily: 'var(--font-cinzel)',
+                  fontSize: '0.9rem',
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  padding: '0.45rem 0',
+                  borderBottom: '1px solid rgba(197,160,89,0.18)',
+                  display: 'flex',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <span>{item.label}</span>
+                <span>→</span>
+              </Link>
+            ))}
+          </div>
+        )}
+
         {/* Split Content: Two Entrances */}
-        <main style={{ position: 'absolute', inset: 0, display: 'flex', zIndex: 10 }}>
+        <main className="im-home-main">
           {/* Central Gold Divider */}
           <div className="divider-line" />
 
           {/* LEFT: PORTFOLIO ENTRANCE */}
           <section
+            className="im-home-panel"
             onMouseEnter={() => setHoveredSide('portfolio')}
             onMouseLeave={() => setHoveredSide('none')}
             onClick={(e) => {
@@ -229,18 +238,6 @@ export const Home: React.FC = () => {
               if ((e.target as HTMLElement).tagName !== 'A' && !(e.target as HTMLElement).closest('a')) {
                 navigate('/portfolio');
               }
-            }}
-            style={{
-              position: 'relative',
-              width: '50%',
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '0 4rem',
-              cursor: 'pointer',
-              overflow: 'hidden'
             }}
           >
             {/* Background Layer: Real colors of the artwork with elegant dark overlay */}
@@ -335,18 +332,7 @@ export const Home: React.FC = () => {
               >
                 {portfolioTag}
               </span>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '3.75rem',
-                  letterSpacing: '0.12em',
-                  color: '#ffffff',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.25rem',
-                  fontWeight: 500,
-                  textShadow: '0 2px 14px rgba(0,0,0,0.95), 0 0 24px rgba(0,0,0,0.8)'
-                }}
-              >
+              <h2 className="im-home-panel-title">
                 {portfolioTitle}
               </h2>
               <div className="star-ornament"><span className="star-symbol" style={{ color: '#C5A059' }}>✦</span></div>
@@ -375,24 +361,13 @@ export const Home: React.FC = () => {
 
           {/* RIGHT: TIENDA ENTRANCE */}
           <section
+            className="im-home-panel"
             onMouseEnter={() => setHoveredSide('store')}
             onMouseLeave={() => setHoveredSide('none')}
             onClick={(e) => {
               if ((e.target as HTMLElement).tagName !== 'A' && !(e.target as HTMLElement).closest('a')) {
                 navigate('/tienda');
               }
-            }}
-            style={{
-              position: 'relative',
-              width: '50%',
-              height: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '0 4rem',
-              cursor: 'pointer',
-              overflow: 'hidden'
             }}
           >
             {/* Background Layer: Custom cover if uploaded or Luxury Atelier Dark Neutral */}
@@ -487,18 +462,7 @@ export const Home: React.FC = () => {
               >
                 {storeTag}
               </span>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '3.75rem',
-                  letterSpacing: '0.12em',
-                  color: '#ffffff',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.25rem',
-                  fontWeight: 500,
-                  textShadow: '0 2px 14px rgba(0,0,0,0.95), 0 0 24px rgba(0,0,0,0.8)'
-                }}
-              >
+              <h2 className="im-home-panel-title">
                 {storeTitle}
               </h2>
               <div className="star-ornament"><span className="star-symbol" style={{ color: '#C5A059' }}>✦</span></div>
@@ -527,37 +491,14 @@ export const Home: React.FC = () => {
         </main>
 
         {/* Footer */}
-        <footer
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            width: '100%',
-            zIndex: 100,
-            padding: '2rem 2.5rem',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            pointerEvents: 'none',
-            boxSizing: 'border-box',
-            background: 'linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%)'
-          }}
-        >
+        <footer className="im-home-footer">
           <div style={{ display: 'flex', gap: '1.5rem', pointerEvents: 'auto', color: '#F3D89D' }}>
             <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Globe size={18} /></a>
             <a href="mailto:contacto@ilustrisimamaestra.com" aria-label="Email"><Mail size={18} /></a>
             <a href="https://pinterest.com" target="_blank" rel="noreferrer" aria-label="Pinterest"><Share2 size={18} /></a>
           </div>
 
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              bottom: '1.75rem',
-              textAlign: 'center'
-            }}
-          >
+          <div className="im-home-footer-center">
             <div style={{ fontSize: '8px', color: '#C5A059', marginBottom: '0.35rem' }}>✦</div>
             <p
               style={{
@@ -575,7 +516,7 @@ export const Home: React.FC = () => {
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.75rem', pointerEvents: 'auto' }}>
+          <div className="im-hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: '1.75rem', pointerEvents: 'auto' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
               <span
                 className="vertical-rl"

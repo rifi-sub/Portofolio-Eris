@@ -175,14 +175,14 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
             aria-label="Imagen anterior"
             style={{
               position: 'absolute',
-              left: '-3.5rem',
+              left: '0.5rem',
               top: '50%',
               transform: 'translateY(-50%)',
               background: 'rgba(20, 15, 10, 0.8)',
               border: '1px solid rgba(197, 160, 89, 0.6)',
               color: '#F3D89D',
               borderRadius: '50%',
-              padding: '0.75rem',
+              padding: '0.65rem',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -190,7 +190,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
               boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
             }}
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={20} />
           </button>
         )}
 
@@ -201,14 +201,14 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
             aria-label="Imagen siguiente"
             style={{
               position: 'absolute',
-              right: '-3.5rem',
+              right: '0.5rem',
               top: '50%',
               transform: 'translateY(-50%)',
               background: 'rgba(20, 15, 10, 0.8)',
               border: '1px solid rgba(197, 160, 89, 0.6)',
               color: '#F3D89D',
               borderRadius: '50%',
-              padding: '0.75rem',
+              padding: '0.65rem',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -216,7 +216,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
               boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
             }}
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={20} />
           </button>
         )}
       </div>

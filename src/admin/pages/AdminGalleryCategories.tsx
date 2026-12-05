@@ -105,9 +105,9 @@ export const AdminGalleryCategories: React.FC = () => {
   return (
     <div>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
-          <h1 style={{ color: '#F3D89D', margin: 0, fontFamily: 'var(--font-serif, serif)' }}>
+          <h1 style={{ color: '#F3D89D', margin: 0, fontFamily: 'var(--font-serif, serif)', fontSize: 'clamp(1.35rem, 4vw, 2rem)' }}>
             Categorías de la Galería
           </h1>
           <p style={{ color: '#A3998D', margin: '0.25rem 0 0 0', fontSize: '0.9rem' }}>
@@ -157,6 +157,8 @@ export const AdminGalleryCategories: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.75rem',
                 padding: '1rem 1.25rem',
                 backgroundColor: '#141210',
                 border: '1px solid rgba(197,160,89,0.25)',
@@ -249,7 +251,7 @@ export const AdminGalleryCategories: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '1.5rem'
+            padding: '1rem'
           }}
         >
           <div
@@ -259,7 +261,9 @@ export const AdminGalleryCategories: React.FC = () => {
               borderRadius: '10px',
               width: '100%',
               maxWidth: '480px',
-              padding: '2rem',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
+              padding: 'clamp(1rem, 3.5vw, 2rem)',
               boxSizing: 'border-box'
             }}
           >
@@ -385,7 +389,7 @@ export const AdminGalleryCategories: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '1.5rem'
+            padding: '1rem'
           }}
         >
           <div
@@ -395,7 +399,9 @@ export const AdminGalleryCategories: React.FC = () => {
               borderRadius: '10px',
               width: '100%',
               maxWidth: '480px',
-              padding: '2rem',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
+              padding: 'clamp(1rem, 3.5vw, 2rem)',
               boxSizing: 'border-box'
             }}
           >
@@ -470,7 +476,7 @@ export const AdminGalleryCategories: React.FC = () => {
               </div>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '0.75rem' }}>
               <button
                 type="button"
                 disabled={deleteModal.isDeleting}

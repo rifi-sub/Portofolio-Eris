@@ -14,9 +14,9 @@ export const Resenas: React.FC = () => {
     <div className="page-container">
       <div className="section-wrapper">
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: 'clamp(2rem, 5vw, 4rem)' }}>
           <span className="section-subtitle">TESTIMONIOS & EXPERIENCIA DE CLIENTES</span>
-          <h1 className="page-title" style={{ fontSize: '3.25rem' }}>
+          <h1 className="page-title">
             RESEÑAS & OPINIONES <span style={{ color: '#C5A059' }}>✦</span>
           </h1>
           <p style={{ maxWidth: '600px', margin: '1rem auto 0 auto', fontSize: '13px', color: '#5c5247', lineHeight: 1.8 }}>
@@ -30,7 +30,7 @@ export const Resenas: React.FC = () => {
             <p>Cargando reseñas de clientes...</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', marginBottom: '5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'clamp(1.25rem, 3vw, 2.5rem)', marginBottom: 'clamp(2.5rem, 5vw, 5rem)' }}>
             {reviews.map((rev) => {
               const avatar = getMediaUrl(rev.avatarUrl);
               const photos = rev.photos ? JSON.parse(rev.photos) : [];
@@ -104,7 +104,7 @@ export const Resenas: React.FC = () => {
         )}
 
         {/* Call to Action */}
-        <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.3)', padding: '3rem', textAlign: 'center' }}>
+        <div className="im-card-pad-lg" style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.3)', padding: '3rem', textAlign: 'center' }}>
           <h3 className="section-title" style={{ marginBottom: '1rem' }}>
             ¿TIENES UN PROYECTO EN MENTE? <span style={{ color: '#C5A059' }}>✦</span>
           </h3>

@@ -48,10 +48,11 @@ export const FAQ: React.FC = () => {
                   onClick={() => toggle(faq.id)}
                   style={{
                     width: '100%',
-                    padding: '1.25rem 1.5rem',
+                    padding: 'clamp(1rem, 3vw, 1.25rem) clamp(1rem, 3vw, 1.5rem)',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
+                    gap: '0.75rem',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',

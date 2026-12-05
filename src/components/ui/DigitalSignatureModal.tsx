@@ -115,7 +115,7 @@ export const DigitalSignatureModal: React.FC<DigitalSignatureModalProps> = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1.5rem',
+        padding: '1rem',
       }}
     >
       <div
@@ -126,7 +126,9 @@ export const DigitalSignatureModal: React.FC<DigitalSignatureModalProps> = ({
           borderRadius: '10px',
           width: '100%',
           maxWidth: '560px',
-          padding: '2rem',
+          maxHeight: '92dvh',
+          overflowY: 'auto',
+          padding: 'clamp(1rem, 3.5vw, 2rem)',
           boxShadow: '0 20px 50px rgba(0,0,0,0.3)',
           boxSizing: 'border-box',
         }}
@@ -230,7 +232,7 @@ export const DigitalSignatureModal: React.FC<DigitalSignatureModalProps> = ({
         </div>
 
         {/* Buttons */}
-        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
           <button
             type="button"
             onClick={onClose}

@@ -272,9 +272,9 @@ export const AdminProjects: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
-          <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: '2rem' }}>
+          <h1 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: 'clamp(1.35rem, 4vw, 2rem)' }}>
             Gestión de Obras & Trabajos de Arte
           </h1>
           <p style={{ color: '#A3998D', margin: '0.5rem 0 0', fontSize: '0.95rem' }}>
@@ -309,8 +309,8 @@ export const AdminProjects: React.FC = () => {
           No hay obras creadas todavía. ¡Haz clic en "Añadir Obra" para comenzar!
         </div>
       ) : (
-        <div style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.25)', borderRadius: '10px', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+        <div className="im-table-scroll" style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.25)', borderRadius: '10px' }}>
+          <table style={{ width: '100%', minWidth: '720px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(197,160,89,0.2)', backgroundColor: 'rgba(197,160,89,0.05)', color: '#C5A059' }}>
                 <th style={{ padding: '1rem', width: '30px' }}></th>
@@ -371,7 +371,7 @@ export const AdminProjects: React.FC = () => {
                     </span>
                   </td>
                   <td style={{ padding: '1rem', textAlign: 'right' }}>
-                    <div style={{ display: 'flex', gap: '0.4rem', justifyContent: 'flex-end' }}>
+                    <div style={{ display: 'flex', gap: '0.4rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                       <button
                         title="Cambiar visibilidad"
                         onClick={() => handleToggleVisibility(p.id, p.active !== false)}
@@ -409,8 +409,8 @@ export const AdminProjects: React.FC = () => {
 
       {/* CRUD Modal */}
       {isModalOpen && editingProject && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
-          <div style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.4)', borderRadius: '12px', width: '100%', maxWidth: '750px', maxHeight: '90vh', overflowY: 'auto', padding: '2rem', boxSizing: 'border-box' }}>
+        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+          <div style={{ backgroundColor: '#12100E', border: '1px solid rgba(197,160,89,0.4)', borderRadius: '12px', width: '100%', maxWidth: '750px', maxHeight: '92dvh', overflowY: 'auto', padding: 'clamp(1rem, 3.5vw, 2rem)', boxSizing: 'border-box' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid rgba(197,160,89,0.2)', paddingBottom: '1rem' }}>
               <h2 style={{ margin: 0, color: '#F3D89D', fontFamily: 'var(--font-serif, serif)', fontSize: '1.4rem' }}>
                 {editingProject.id ? 'Editar Obra de Arte' : 'Nueva Obra de Arte'}
@@ -421,7 +421,7 @@ export const AdminProjects: React.FC = () => {
             </div>
 
             <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>TÍTULO DE LA OBRA *</label>
                   <input
@@ -444,7 +444,7 @@ export const AdminProjects: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="im-resp-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                     <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600 }}>
@@ -563,7 +563,7 @@ export const AdminProjects: React.FC = () => {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
+              <div className="im-resp-3col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>CLIENTE</label>
                   <input
@@ -596,12 +596,12 @@ export const AdminProjects: React.FC = () => {
               {/* Cover Image Selector */}
               <div>
                 <label style={{ display: 'block', color: '#C5A059', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.4rem' }}>IMAGEN DE PORTADA</label>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <input
                     type="text"
                     value={editingProject.coverImage || ''}
                     onChange={(e) => setEditingProject({ ...editingProject, coverImage: e.target.value })}
-                    style={{ flex: 1, padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#fff', outline: 'none', boxSizing: 'border-box' }}
+                    style={{ flex: '1 1 200px', minWidth: 0, padding: '0.75rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '6px', color: '#fff', outline: 'none', boxSizing: 'border-box' }}
                   />
                   <button
                     type="button"
@@ -692,7 +692,7 @@ export const AdminProjects: React.FC = () => {
                           </button>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '70px 1.2fr 1.5fr', gap: '0.65rem', marginBottom: '0.65rem' }}>
+                        <div className="im-resp-sheet-row" style={{ display: 'grid', gridTemplateColumns: '70px 1.2fr 1.5fr', gap: '0.65rem', marginBottom: '0.65rem' }}>
                           <div>
                             <label style={{ display: 'block', color: '#A3998D', fontSize: '0.7rem', marginBottom: '0.2rem' }}>Nº</label>
                             <input
@@ -739,7 +739,7 @@ export const AdminProjects: React.FC = () => {
 
                         <div>
                           <label style={{ display: 'block', color: '#A3998D', fontSize: '0.7rem', marginBottom: '0.2rem' }}>IMAGEN DE LA LÁMINA</label>
-                          <div style={{ display: 'flex', gap: '0.5rem' }}>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                             <input
                               type="text"
                               placeholder="/projects/project-01/sheet-01.png"
@@ -749,7 +749,7 @@ export const AdminProjects: React.FC = () => {
                                 curSheets[sIdx] = { ...curSheets[sIdx], imageUrl: e.target.value };
                                 setEditingProject({ ...editingProject, sheets: curSheets });
                               }}
-                              style={{ flex: 1, padding: '0.5rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '4px', color: '#fff', fontSize: '0.8rem', boxSizing: 'border-box' }}
+                              style={{ flex: '1 1 180px', minWidth: 0, padding: '0.5rem', backgroundColor: '#090807', border: '1px solid rgba(197,160,89,0.3)', borderRadius: '4px', color: '#fff', fontSize: '0.8rem', boxSizing: 'border-box' }}
                             />
                             <button
                               type="button"
@@ -787,7 +787,7 @@ export const AdminProjects: React.FC = () => {
                 </label>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginTop: '1rem' }}>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
@@ -835,7 +835,7 @@ export const AdminProjects: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '1.5rem'
+            padding: '1rem'
           }}
         >
           <div
@@ -846,7 +846,9 @@ export const AdminProjects: React.FC = () => {
               borderRadius: '12px',
               width: '100%',
               maxWidth: '480px',
-              padding: '2rem',
+              maxHeight: '92dvh',
+              overflowY: 'auto',
+              padding: 'clamp(1rem, 3.5vw, 2rem)',
               boxSizing: 'border-box'
             }}
           >
@@ -938,7 +940,7 @@ export const AdminProjects: React.FC = () => {
               </div>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '0.75rem' }}>
               <button
                 type="button"
                 disabled={deleteCategoryModal.isDeleting}
