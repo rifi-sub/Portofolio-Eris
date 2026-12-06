@@ -415,13 +415,19 @@ export const adminApi = {
 
   createCategory: async (data: any) => {
     const res = await authFetch(`${API_BASE}/admin/categories`, { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(data) });
-    if (!res.ok) throw new Error('Error al crear categoría');
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Error al crear categoría');
+    }
     return res.json();
   },
 
   updateCategory: async (id: string, data: any) => {
     const res = await authFetch(`${API_BASE}/admin/categories/${id}`, { method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(data) });
-    if (!res.ok) throw new Error('Error al actualizar categoría');
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Error al actualizar categoría');
+    }
     return res.json();
   },
 

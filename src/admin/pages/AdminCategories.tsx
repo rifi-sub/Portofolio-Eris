@@ -23,10 +23,18 @@ export const AdminCategories: React.FC = () => {
 
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!editing.name) return;
+    const trimmedName = (editing.name || '').trim();
+    if (!trimmedName) return;
+    const payload = {
+      name: trimmedName,
+      slug: (editing.slug || '').trim(),
+      description: editing.description ?? null,
+      active: editing.active !== false,
+      order: Number(editing.order) || 0
+    };
     try {
-      if (editing.id) await adminApi.updateCategory(editing.id, editing);
-      else await adminApi.createCategory(editing);
+      if (editing.id) await adminApi.updateCategory(editing.id, payload);
+      else await adminApi.createCategory(payload);
       setEditing(null);
       load();
     } catch (e: any) {
