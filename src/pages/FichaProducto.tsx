@@ -6,6 +6,7 @@ import { ShoppingBag } from 'lucide-react';
 import { ProductGallery } from '../components/shop/ProductGallery';
 import { ProductReviews } from '../components/shop/ProductReviews';
 import { useCart } from '../shop/CartContext';
+import { parseProductDetails } from '../utils/productDetails';
 
 export const FichaProducto: React.FC = () => {
   const { productoSlug } = useParams<{ productoSlug: string }>();
@@ -23,6 +24,8 @@ export const FichaProducto: React.FC = () => {
   if (!producto) {
     return <div className="page-container"><div style={{ padding: '4rem', textAlign: 'center', color: '#5c5247' }}>Cargando producto...</div></div>;
   }
+
+  const { config: detailsConfig } = parseProductDetails(producto.details, producto.isDigital);
 
   return (
     <div className="page-container">
@@ -62,16 +65,29 @@ export const FichaProducto: React.FC = () => {
             </p>
 
             {/* Specifications */}
-            <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.25)', padding: '1.25rem', marginBottom: '2rem' }}>
-              <h4 style={{ fontFamily: 'var(--font-cinzel)', fontSize: '11px', letterSpacing: '0.2em', color: '#C5A059', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
-                DETALLES DE LA OBRA
-              </h4>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '11px', color: '#5c5247', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <li>• <strong>Formato:</strong> {!producto.isDigital ? 'Impresión Fine Art en papel Giclée 300g' : 'Archivo Digital HD (PDF + TIFF)'}</li>
-                <li>• <strong>Edición:</strong> Firmada y numerada a mano por Ilustrísima Maestra</li>
-                <li>• <strong>Envío:</strong> Tubo protector reforzado con certificado de autenticidad</li>
-              </ul>
-            </div>
+            {detailsConfig.items.length > 0 && (
+              <div style={{ background: '#ffffff', border: '1px solid rgba(197, 160, 89, 0.25)', padding: '1.25rem', marginBottom: '2rem' }}>
+                <h4 style={{ fontFamily: 'var(--font-cinzel)', fontSize: '11px', letterSpacing: '0.2em', color: '#C5A059', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+                  {detailsConfig.title || 'DETALLES DE LA OBRA'}
+                </h4>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: '11px', color: '#5c5247', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  {detailsConfig.items.map((item, idx) => (
+                    <li key={idx}>
+                      •{' '}
+                      {item.label && item.value ? (
+                        <>
+                          <strong>{item.label}:</strong> {item.value}
+                        </>
+                      ) : item.label ? (
+                        <strong>{item.label}</strong>
+                      ) : (
+                        item.value
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Purchase CTA */}
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>

@@ -1,3 +1,5 @@
+import type { ProductDetailsConfig } from '../utils/productDetails';
+
 // TypeScript Interfaces for Artisan Portfolio & Shop
 
 export interface Service {
@@ -98,6 +100,7 @@ export interface Product {
   paperType?: string;
   digitalFormat?: string;
   fileSize?: string;
+  details?: ProductDetailsConfig | string | null;
   featured?: boolean;
   tags?: string[];
   active?: boolean;

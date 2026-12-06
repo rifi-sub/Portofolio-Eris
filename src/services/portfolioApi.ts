@@ -123,8 +123,22 @@ function parseService(s: any): Service {
 }
 
 function parseProduct(p: any): Product {
+  let details = p.details;
+  if (typeof details === 'string') {
+    const trimmed = details.trim();
+    if (trimmed) {
+      try {
+        details = JSON.parse(trimmed);
+      } catch {
+        details = p.details;
+      }
+    } else {
+      details = null;
+    }
+  }
   return {
     ...p,
+    details,
     images: typeof p.images === 'string' ? JSON.parse(p.images || '[]') : (p.images || []),
     tags: typeof p.tags === 'string' ? JSON.parse(p.tags || '[]') : (p.tags || []),
     media: (p.media || []).map((m: any) => ({ ...m, type: String(m.type).toUpperCase() === 'VIDEO' ? 'VIDEO' : 'IMAGE' })),

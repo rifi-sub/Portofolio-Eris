@@ -237,6 +237,19 @@ export const adminApi = {
     return res.json();
   },
 
+  bulkUpdateProductDetails: async (payload: { categoryId?: string; applyToAll?: boolean; details: any }) => {
+    const res = await authFetch(`${API_BASE}/admin/products/bulk-details`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Error al aplicar los detalles en bloque');
+    }
+    return res.json();
+  },
+
   // Media Library
   uploadMedia: async (files: FileList | File[], altText: string = '') => {
     const token = localStorage.getItem('admin_token');
